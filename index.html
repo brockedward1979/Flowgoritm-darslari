@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowgorithm: noldan dasturlashgacha</title>
+<meta name="claude:search" content="O'zbek tilidagi 11 darslik Flowgorithm kursi: algoritm tushunchasi, interfeys, o'zgaruvchilar, chiziqli, tarmoqlanuvchi va takrorlanuvchi algoritmlar, Kalkulyator, Talaba baholash, Mini bankomat va Login loyihalari. Har bir misolda blok-sxema, pseudokod va JavaScript/Python/C# kodi yonma-yon, qadamma-qadam bajarish, bloklarni sudrab qo'yish mashqlari, testlar va ko'p uchraydigan xatolar bor. Mobil uchun qulay o'quv sayti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sabrli, iliq o'qituvchi — qisqa jumlalar, ko'p misol, hech qachon qo'rqitmaydi
+   IDEA: Flowgorithm daftari — shakl ranglari (sariq Declare, ko'k Input, yashil Output, qizil If, binafsha sikl) butun saytning rang tili
+   PICTURE: har bir misolda jonli "uch ko'zgu": sxema | pseudokod | kod, qadamma-qadam bir vaqtda yonadi
+   COLOUR and TYPE: issiq qog'oz fon, shakl ranglari urg'u; Fraunces sarlavha, Inter matn, JetBrains Mono kod
+   LAYOUT: mobil-birinchi: yuqori panel + darslar tortmasi; 1100px dan keyin yon panel; dars = bo'limlar lentasi */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e7,#16140f);--paper:light-dark(#fffdf8,#201d16);--ink:light-dark(#1d1b16,#efe9dc);--mut:light-dark(#615b4f,#b3ab99);--line:light-dark(#ddd3bf,#3a3528);
+--dec:light-dark(#fde7a6,#5a4a14);--asg:light-dark(#ffd8ad,#5e3a14);--in:light-dark(#bfdcff,#1d3d63);--out:light-dark(#c4edc4,#1f4d25);--if:light-dark(#ffc9c9,#5f2222);--lp:light-dark(#dccbff,#3d2d66);--term:light-dark(#e6e1d6,#35312a);--stp:light-dark(#fff,#2a261e);
+--stroke:light-dark(#3b372e,#cfc6b2);--acc:#e8590c;--ok:#2f9e44;--bad:#e03131;--code:light-dark(#2a2620,#0e0c08);--codeink:#f3ecdc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,6vw,48px)}h2{font-size:clamp(24px,4.5vw,34px);margin-top:.2em}h3{font-size:21px}h4{font-size:19px}
+p,li{max-width:70ch}a{color:inherit}
+code,pre,.mono{font-family:"JetBrains Mono",monospace;font-size:14px}code{overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px}
+button,input,select{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{border-collapse:collapse;width:100%;background:var(--paper)}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}td{overflow-wrap:anywhere}th{font-weight:600;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--stroke)"/></marker></defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .brand{font:700 18px Fraunces,serif;text-decoration:none;display:flex;align-items:center;gap:8px;flex:1}
+.top .brand i{display:inline-block;width:22px;height:22px;background:var(--if);border:1.5px solid var(--stroke);transform:rotate(45deg) scale(.8)}
+.iconbtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.lang button{min-height:42px;padding:4px 10px;border:0;background:none;font-size:14px;font-weight:600}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shell{display:block}
+.side{position:fixed;inset:0 auto 0 0;width:min(88vw,340px);background:var(--paper);border-right:1px solid var(--line);z-index:40;transform:translateX(-102%);transition:transform .25s;overflow-y:auto;padding:14px}
+.side.open{transform:none}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}.scrim.open{display:block}
+.side a{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.35}
+.side a:hover{background:var(--bg)}.side a[aria-current=page]{background:var(--bg);outline:2px solid var(--acc)}
+.side .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font:600 13px "JetBrains Mono",monospace}
+.side a.done .n{background:var(--ok);color:#fff;border-color:var(--ok)}
+.side .grp{font:600 12px Inter,sans-serif;color:var(--mut);margin:14px 10px 4px}
+main{padding:0 0 60px}
+@media(min-width:1100px){.shell{display:grid;grid-template-columns:300px minmax(0,1fr)}.side{position:sticky;top:61px;height:calc(100vh - 61px);transform:none;width:auto;z-index:1}.scrim,#menu{display:none!important}}
+</style>
+<header class="top">
+<button class="iconbtn" id="menu" aria-label="Darslar ro'yxati" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button>
+<a class="brand" href="#boshi"><i></i><span>Flowgorithm kursi</span></a>
+<div class="lang" role="group" aria-label="Kod tili"><button data-lang="js" aria-pressed="true">JS</button><button data-lang="py" aria-pressed="false">Python</button><button data-lang="cs" aria-pressed="false">C#</button></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+<nav class="side" id="side" aria-label="Darslar"></nav>
+<main id="main"><p style="padding:40px 20px">Yuklanmoqda…</p></main>
+</div>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:26px 0;border-top:1px solid var(--line)}.sec:first-of-type{border-top:0}
+.lhead{padding:28px 0 10px}.crumb{font-size:14px;color:var(--mut);margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:10px 0;white-space:nowrap}.toc a{flex:none;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);text-decoration:none}
+@media(min-width:1100px){.toc{position:sticky;top:61px;z-index:5;background:var(--bg)}}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal ul{margin:6px 0 0;padding-left:1.2em}
+.hook{font:600 clamp(20px,4vw,26px)/1.3 Fraunces,serif;background:var(--dec);border-radius:16px;padding:20px 22px;margin:8px 0 0}
+.hook small{display:block;font:400 15px/1.5 Inter,sans-serif;margin-top:8px}
+.ana{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--lp);border-radius:12px;padding:16px 18px}
+.lbl{font:700 12px Inter,sans-serif;letter-spacing:.02em;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}.card h4{font-size:18px;margin-bottom:.35em}.card p{margin:0}
+.tip{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.tip.brain{border-left-color:var(--in)}.tip.teach{border-left-color:var(--ok)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--stroke);background:var(--ink);color:var(--bg);font-weight:600}.btn.alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mist{display:grid;gap:10px}.mi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.mi .x{color:var(--bad);font-weight:700}.mi .y{color:var(--ok);font-weight:600}.mi .w{color:var(--mut);font-size:15px}
+.remember{background:var(--out);border-radius:14px;padding:16px 20px}.remember li{margin:4px 0}
+.navl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.navl a{flex:1 1 220px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.navl small{display:block;color:var(--mut)}
+.donebox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:24px}
+</style>
+<style>
+/* blok-sxema */
+.sh{fill:var(--paper);stroke:var(--stroke);stroke-width:1.5}.sh.dec{fill:var(--dec)}.sh.asg{fill:var(--asg)}.sh.in{fill:var(--in)}.sh.out{fill:var(--out)}.sh.if{fill:var(--if)}.sh.lp{fill:var(--lp)}.sh.term{fill:var(--term)}.sh.step{fill:var(--stp)}
+.fcs text{font-family:"JetBrains Mono",monospace;font-size:12.5px;fill:var(--ink)}.fcs .tl{font:600 11px Inter,sans-serif;fill:var(--mut)}
+.ed{fill:none;stroke:var(--stroke);stroke-width:1.5}
+.fcs g.nd .sh{transition:stroke .2s,stroke-width .2s}.fcs g.nd.on .sh{stroke:var(--acc);stroke-width:2.5}.fcs g.nd.now .sh{stroke:var(--acc);stroke-width:4;filter:drop-shadow(0 0 5px var(--acc))}
+.fcbox{overflow:auto;background:var(--paper);border-radius:10px;padding:6px;max-height:640px}.fcbox svg{display:block;margin:0 auto}
+/* uch ko'zgu */
+.cmp{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin:16px 0}
+.cmp>h4{margin:2px 4px 4px}.cmp .life{margin:0 4px 10px;color:var(--mut);font-size:15px}
+.predict{background:var(--dec);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14px}.seg button[aria-selected=true]{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cols{display:block}.pane{display:none;min-width:0}.pane.show{display:block}
+.pane>.ph{font:700 12px Inter,sans-serif;color:var(--mut);margin:0 0 6px;display:none}
+.ps,.cd pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:12px 0;margin:0;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;overflow-x:auto}
+.ps div,.cd pre div{padding:0 14px;white-space:pre;border-left:3px solid transparent}
+.ps div.now,.cd pre div.now{background:rgba(232,89,12,.28);border-left-color:var(--acc)}
+.ps .kw{color:#ffcf70;font-weight:600}
+.cdtabs{display:flex;gap:4px;margin-bottom:6px}.cdtabs button{min-height:38px;padding:2px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600}.cdtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.runbar{display:grid;gap:10px;margin-top:12px}
+.inp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inp label{font-size:14px;color:var(--mut)}.inp input{flex:1 1 160px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);font-family:"JetBrains Mono",monospace}
+.stat{font-size:15px;min-height:24px}.stat b{color:var(--acc)}
+.io{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.con{background:var(--code);color:var(--codeink);border-radius:10px;padding:10px 12px;min-height:84px;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.con .i{color:#8cc4ff}.con .o{color:#9fe09f}.con .e{color:#ff9d8a}.con .h{color:#9a917e}
+.vars{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px}.vars table{background:none}.vars td,.vars th{padding:4px 6px}
+@media(min-width:700px){.io{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media(min-width:1000px){.seg{display:none}.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr);gap:12px}.pane{display:block}.pane>.ph{display:block}}
+/* drag & drop */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:8px 0 14px}.nums button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-family:"JetBrains Mono",monospace}.nums button.done{background:var(--out)}.nums button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.task{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.task h4{margin:0 0 4px}.task p{margin:4px 0 0}
+.dnd{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}@media(min-width:760px){.dnd{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.dcol h5{margin:0 0 6px;font:600 14px Inter,sans-serif;color:var(--mut)}
+.dlist{min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:6px;background:var(--bg)}.dlist.prog{background:var(--paper);min-height:200px}.dlist:empty::after{content:attr(data-empty);display:block;padding:24px 10px;text-align:center;color:var(--mut);font-size:14px}
+.blk{display:flex;align-items:center;gap:8px;min-height:46px;margin:5px 0;padding:4px 10px 4px 2px;background:var(--paper);border:1.5px solid var(--line);border-radius:9px;cursor:pointer;user-select:none;-webkit-user-select:none;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.blk .ic{flex:none;width:42px;height:38px;display:grid;place-items:center;touch-action:none;cursor:grab}.blk .ic i{display:block;width:32px;height:20px;border:1.5px solid var(--stroke)}
+.ic i.dec{background:linear-gradient(var(--stroke),var(--stroke)) 0 5px/100% 1.5px no-repeat,linear-gradient(var(--stroke),var(--stroke)) 5px 0/1.5px 100% no-repeat,var(--dec)}.ic i.asg{background:var(--asg)}.ic i.step{background:var(--stp)}.ic i.in,.ic i.out{transform:skewX(-18deg);width:27px}.ic i.in{background:var(--in)}.ic i.out{background:var(--out)}.ic i.if{background:var(--if);transform:rotate(45deg);width:19px;height:19px}.ic i.lp{background:var(--lp);clip-path:polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%)}.ic i.br{background:var(--if);border-radius:50%;width:14px;height:14px}.ic i.term{background:var(--term);border-radius:11px}
+.blk .k{font:600 12px Inter,sans-serif;color:var(--mut);flex:none;min-width:74px}.blk .x{overflow-wrap:anywhere}
+.blk.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.blk.bad{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}.blk.lift{opacity:.3}
+.ghost{position:fixed;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);margin:0;opacity:.95}
+.fb{min-height:26px;margin:10px 0;font-weight:600}.fb.good{color:var(--ok)}.fb.badm{color:var(--bad)}
+.win{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+/* test */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}.q p.qt{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:6px}.opts button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.opts button.right{background:var(--out);border-color:var(--ok)}.opts button.wrong{background:var(--if);border-color:var(--bad)}
+.q .ex{margin:8px 0 0;font-size:15px}
+/* mantiq */
+.truth{display:grid;gap:12px}.tg{display:flex;gap:10px;flex-wrap:wrap}.tg button{min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:600}.tg button[aria-pressed=true]{background:var(--out);border-color:var(--ok)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tres div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:"JetBrains Mono",monospace;font-size:14px}.tres b{display:block;font:700 20px Inter,sans-serif}
+/* bosh sahifa */
+.hero{padding:clamp(28px,6vw,64px) 0 20px;display:grid;gap:22px}
+.hero p.lead{font-size:clamp(17px,2.6vw,20px);color:var(--mut);margin:0}
+.primm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}.primm div{border-radius:12px;padding:14px;border:1.5px solid var(--stroke)}.primm b{display:block;font:700 18px Fraunces,serif}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.lc{display:grid;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.lc .num{font:700 13px "JetBrains Mono",monospace;color:var(--mut)}.lc h3{font-size:19px;margin:0}.lc p{margin:0;font-size:15px;color:var(--mut)}
+.lc.done::after{content:"Tugallandi";position:absolute;top:14px;right:14px;font:600 12px Inter,sans-serif;background:var(--ok);color:#fff;border-radius:999px;padding:2px 8px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.ui{position:relative}.ui svg{width:100%;height:auto;display:block}
+</style>
+<script>
+const PROG={};
+function P(id,o,body){PROG[id]={...o,s:['st|Main',...body.trim().split('\n').map(x=>x.trim()),'en|End'],d:o.d?o.d.split('\n'):[]}}
+/* ---------- Kundalik hayot algoritmlari ---------- */
+P('choy',{t:'Choy damlash',h:'Har kuni bajaradigan algoritmingiz. Tartib buzilsa — choy chiqmaydi.',d:'step|Choyni muzlatkichga qo\'y'},`
+step|Choynakka suv quy
+step|Suvni qaynat
+step|Damlash choynagiga quruq choy sol
+step|Ustidan qaynoq suv quy
+step|5 daqiqa damlab qo'y
+step|Piyolaga quy`);
+P('kocha',{t:'Ko\'chadan o\'tish',h:'Svetofor oldida siz “toki chiroq qizil — kut” algoritmini bajarasiz.',d:'step|Yugurib o\'t'},`
+step|Svetoforga yaqinlash
+wh|Chiroq qizil
+step|Kut
+ew|
+step|Chap va o'ngga qara
+step|Ko'chadan o't`);
+P('zaryad',{t:'Telefon zaryadi',h:'Telefon o\'zi ham shunday qaror qiladi: zaryad kam bo\'lsa — ogohlantiradi.'},`
+step|Zaryad foizini ko'r
+if|Zaryad 20% dan kam
+T|
+step|Quvvatlagichga ula
+F|
+step|Ishlatishda davom et
+ei|`);
+P('uyvaz',{t:'Uy vazifasini bajarish',h:'Misollar tugaguncha bir xil ish takrorlanadi — bu sikl.'},`
+step|Daftarni och
+wh|Yechilmagan misol bor
+step|Keyingi misolni o'qi
+step|Yech va javobni yoz
+ew|
+step|Javoblarni tekshir
+step|Daftarni sumkaga sol`);
+/* ---------- Asoslar ---------- */
+P('salom',{t:'Salomlashish dasturi',h:'Saytga kirganingizda “Salom, Anvar!” degan yozuv aynan shunday chiqadi.',q:'“Anvar” deb kiritsangiz, ekranda aniq nima chiqadi? Undov belgisi ham chiqadimi?',inp:'Anvar',d:'asg|ism = "Salom"'},`
+dec|String ism
+out|"Ismingiz nima?"
+in|ism
+out|"Salom, " & ism & "!"`);
+P('yig1',{t:'Ikki son yig\'indisi',h:'Do\'konda non 4 000, sut 11 000 so\'m. Kassa jami summani shunday hisoblaydi.',q:'4000 va 11000 kiritilsa, “Yig\'indi:” dan keyin qaysi son chiqadi?',inp:'4000, 11000'},`
+dec|Integer a, b, s
+in|a
+in|b
+asg|s = a + b
+out|"Yig'indi: " & s`);
+P('kino',{t:'Kinoteatr chiptasi',h:'Kassa ikkita shartni birga tekshiradi: yosh yetarlimi VA pul yetarlimi.',q:'13 yosh va 50 000 so\'m bilan nima chiqadi? 10 yosh bilan-chi? (Qiymatlarni o\'zgartirib tekshiring.)',inp:'13, 50000',d:'if|yosh >= 12 or pul >= narx'},`
+dec|Integer yosh
+dec|Real pul, narx
+asg|narx = 30000
+in|yosh
+in|pul
+if|yosh >= 12 and pul >= narx
+T|
+out|"Chipta sotildi. Qaytim: " & (pul - narx)
+F|
+out|"Chipta sotib bo'lmaydi"
+ei|`);
+P('parol1',{t:'Parol tekshiruvi',h:'Har bir login sahifasining yuragi. Matn qo\'shtirnoq ichida yoziladi!',q:'“qwerty123” kiritilsa nima chiqadi? “Qwerty123” (katta Q) bilan-chi?',inp:'qwerty123',d:'if|parol == qwerty123'},`
+dec|String parol
+in|parol
+if|parol == "qwerty123"
+T|
+out|"Xush kelibsiz!"
+F|
+out|"Parol xato"
+ei|`);
+P('swap',{t:'Ikki qiymatni almashtirish',h:'Narxlarni arzondan qimmatga saralashda dastur aynan shunday ikki qiymat o\'rnini almashtiradi.',q:'Nima uchun uchinchi o\'zgaruvchi t kerak? t siz qilsak nima bo\'ladi?',inp:'5, 9'},`
+dec|Integer a, b, t
+in|a
+in|b
+asg|t = a
+asg|a = b
+asg|b = t
+out|"a = " & a & ", b = " & b`);
+P('ball',{t:'O\'yindagi ball',h:'O\'yinda tanga yig\'sangiz ball oshadi, xato qilsangiz kamayadi — bitta o\'zgaruvchi qayta-qayta o\'zgaradi.',q:'Oxirida ball nechaga teng bo\'ladi? Avval daftarga hisoblang.',d:'asg|ball = 10'},`
+dec|Integer ball
+asg|ball = 0
+asg|ball = ball + 10
+asg|ball = ball + 25
+asg|ball = ball - 5
+out|"Ball: " & ball`);
+/* ---------- Chiziqli ---------- */
+P('yuza',{t:'Xona yuzasi',h:'Ta\'mirlashda qancha laminat yoki gilam kerakligini shunday hisoblaysiz.',q:'4 va 3.5 metr bo\'lsa, yuza qancha?',inp:'4, 3.5',d:'asg|s = a + b'},`
+dec|Real a, b, s
+in|a
+in|b
+asg|s = a * b
+out|"Yuza: " & s & " m²"`);
+P('selsiy',{t:'Selsiydan Farengeytga',h:'Ob-havo ilovalari haroratni ikkala birlikda ko\'rsatadi.',q:'25 °C necha °F bo\'ladi?',inp:'25',d:'asg|f = (c - 32) * 5 / 9'},`
+dec|Real c, f
+in|c
+asg|f = c * 9 / 5 + 32
+out|c & " °C = " & f & " °F"`);
+P('chegirma',{t:'Chegirmali narx',h:'Internet-do\'kondagi “-20%” belgisi ostidagi yangi narx.',q:'250 000 so\'mlik krossovkaga 20% chegirma bo\'lsa, yangi narx qancha?',inp:'250000, 20',d:'asg|yangi = narx - foiz'},`
+dec|Real narx, foiz, yangi
+in|narx
+in|foiz
+asg|yangi = narx - narx * foiz / 100
+out|"Yangi narx: " & yangi & " so'm"`);
+P('vaqt',{t:'Yo\'l vaqti',h:'Navigator: masofa 120 km, tezlik 60 km/soat bo\'lsa — 2 soat yo\'l.',q:'120 km va 60 km/soat bo\'lsa natija qancha? 90 km/soat bo\'lsa-chi?',inp:'120, 60',d:'asg|t = s * v'},`
+dec|Real s, v, t
+in|s
+in|v
+asg|t = s / v
+out|"Yo'l vaqti: " & t & " soat"`);
+P('pitsa',{t:'Pitsa yuzasi',h:'30 sm li bitta pitsa yoki 20 sm li ikkita — qaysi biri ko\'p? Yuzani hisoblab solishtiring.',inp:'15',d:'asg|s = 2 * 3.14 * r'},`
+dec|Real r, s
+in|r
+asg|s = 3.14 * r ^ 2
+out|"Pitsa yuzi: " & s & " sm²"`);
+P('ortacha',{t:'O\'rtacha baho',h:'Elektron kundalik chorak bahosini shunday chiqaradi. Qavslarga e\'tibor bering!',inp:'5, 4, 5',d:'asg|o = a + b + c / 3'},`
+dec|Real a, b, c, o
+in|a
+in|b
+in|c
+asg|o = (a + b + c) / 3
+out|"O'rtacha: " & o`);
+P('taksi',{t:'Taksi narxi',h:'Taksi ilovasi buyurtmadan oldin narxni shunday taxmin qiladi (tariflar — shartli).',inp:'6',d:'asg|narx = (8000 + km) * 2500'},`
+dec|Real km, narx
+in|km
+asg|narx = 8000 + km * 2500
+out|"Taksi narxi: " & narx & " so'm"`);
+P('sekund',{t:'Soniyani soat va daqiqaga aylantirish',h:'Video yoki qo\'shiq davomiyligi “1:23:20” ko\'rinishida shunday chiqariladi. Int() — sonning butun qismini oladi, % — qoldiqni.',inp:'5000'},`
+dec|Integer s, soat, daq, sek
+in|s
+asg|soat = Int(s / 3600)
+asg|daq = Int(s % 3600 / 60)
+asg|sek = s % 60
+out|soat & " soat " & daq & " daqiqa " & sek & " soniya"`);
+/* ---------- Tarmoqlanuvchi ---------- */
+P('juft',{t:'Juft yoki toq',h:'Jadvalning juft qatorlarini boshqa rangga bo\'yash (“zebra” jadval) shu shart bilan qilinadi.',q:'7 kiritilsa qaysi tarmoq ishlaydi? 0 kiritilsa-chi?',inp:'7',d:'if|n / 2 == 0'},`
+dec|Integer n
+in|n
+if|n % 2 == 0
+T|
+out|"Juft"
+F|
+out|"Toq"
+ei|`);
+P('yosh',{t:'Yosh cheklovi (18+)',h:'Ro\'yxatdan o\'tishda yosh tekshiriladi. 18 yoshli ham kira olishi kerak: > emas, >= !',q:'Aynan 18 kiritilsa nima chiqadi?',inp:'18',d:'if|yosh > 18'},`
+dec|Integer yosh
+in|yosh
+if|yosh >= 18
+T|
+out|"Kirish mumkin"
+F|
+out|"Ruxsat yo'q"
+ei|`);
+P('baho',{t:'Balldan bahoga',h:'Test platformasi ballni bahoga aylantiradi. Shartlar kattadan kichikka qarab tekshiriladi.',q:'78 ball qaysi tarmoqlardan o\'tadi? Nechta If tekshiriladi?',inp:'78'},`
+dec|Integer ball
+in|ball
+if|ball >= 86
+T|
+out|"5"
+F|
+if|ball >= 71
+T|
+out|"4"
+F|
+out|"3 yoki past"
+ei|
+ei|`);
+P('yetkazish',{t:'Bepul yetkazib berish',h:'“200 000 so\'mdan ortiq xaridga yetkazib berish bepul” — internet-do\'kon qoidasi.',q:'180 000 so\'mlik xarid uchun jami qancha to\'lanadi?',inp:'180000'},`
+dec|Real summa, yetkazish
+in|summa
+if|summa >= 200000
+T|
+asg|yetkazish = 0
+F|
+asg|yetkazish = 15000
+ei|
+out|"To'lov: " & (summa + yetkazish)`);
+P('musbat',{t:'Musbat, manfiy yoki nol',h:'Bank ilovasi balans manfiy bo\'lsa qizil, musbat bo\'lsa yashil rangda ko\'rsatadi.',inp:'-250'},`
+dec|Real n
+in|n
+if|n > 0
+T|
+out|"Musbat"
+F|
+if|n < 0
+T|
+out|"Manfiy"
+F|
+out|"Nol"
+ei|
+ei|`);
+P('dokon',{t:'Qaysi do\'kon arzon?',h:'Narxlarni solishtiruvchi saytlar shu taqqoslashni minglab marta bajaradi.',inp:'12500, 11900'},`
+dec|Real a, b
+in|a
+in|b
+if|a < b
+T|
+out|"1-do'kon arzon"
+F|
+out|"2-do'kon arzon"
+ei|`);
+P('kabisa',{t:'Kabisa yili',h:'Kalendar ilovasi fevralda 28 yoki 29 kun bo\'lishini shu shart bilan aniqlaydi.',inp:'2028'},`
+dec|Integer y
+in|y
+if|(y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+T|
+out|"Kabisa yili: 366 kun"
+F|
+out|"Oddiy yil: 365 kun"
+ei|`);
+P('uchburchak',{t:'Uchburchak yasash mumkinmi?',h:'Formaga kiritilgan ma\'lumot mantiqan to\'g\'rimi — buni tekshirish validatsiya deyiladi.',inp:'3, 4, 10'},`
+dec|Real a, b, c
+in|a
+in|b
+in|c
+if|a + b > c and a + c > b and b + c > a
+T|
+out|"Yasash mumkin"
+F|
+out|"Mumkin emas"
+ei|`);
+/* ---------- Takrorlanuvchi ---------- */
+P('taymer',{t:'Orqaga sanovchi taymer (While)',h:'Test platformasidagi taymer. t + 1 bo\'lsa sikl hech qachon tugamaydi!',q:'5 kiritilsa ekranga nechta son chiqadi? 0 chiqadimi?',inp:'5',d:'asg|t = t + 1'},`
+dec|Integer t
+in|t
+wh|t > 0
+out|t
+asg|t = t - 1
+ew|
+out|"Vaqt tugadi!"`);
+P('yigN',{t:'1 dan N gacha yig\'indi (For)',h:'Har kuni 1, 2, 3... ming so\'m jamg\'arsangiz, N kunda qancha bo\'ladi?',q:'N = 5 bo\'lsa, s ning qiymatlari qanday o\'zgaradi? 1, 3, 6, ...?',inp:'5',d:'asg|s = s + n'},`
+dec|Integer n, i, s
+in|n
+asg|s = 0
+fo|i = 1 to n
+asg|s = s + i
+ef|
+out|"Yig'indi: " & s`);
+P('validat',{t:'Musbat son kiritilguncha (Do)',h:'Ro\'yxatdan o\'tish formasi noto\'g\'ri qiymatda qayta-qayta so\'raydi.',q:'-3, 0, 7 kiritilsa, sikl necha marta aylanadi?',inp:'-3, 0, 7'},`
+dec|Integer n
+do|
+out|"Musbat son kiriting:"
+in|n
+ed|n <= 0
+out|"Rahmat! Siz kiritdingiz: " & n`);
+P('eng',{t:'Eng katta son',h:'Do\'kondagi eng qimmat mahsulot, sinfdagi eng yuqori ball shunday topiladi.',q:'4 ta son: 12, 45, 7, 30. max qachon o\'zgaradi?',inp:'4, 12, 45, 7, 30'},`
+dec|Integer n, i, x, max
+in|n
+in|max
+fo|i = 2 to n
+in|x
+if|x > max
+T|
+asg|max = x
+ei|
+ef|
+out|"Eng kattasi: " & max`);
+P('navbat',{t:'Navbat talonlari',h:'Bank yoki xizmat ko\'rsatish markazida talon raqamlari ketma-ket beriladi.',inp:'4'},`
+dec|Integer n, i
+in|n
+fo|i = 1 to n
+out|"Navbat: " & i
+ef|`);
+P('jadval',{t:'Ko\'paytirish jadvali',h:'Narxlar jadvali: 1 dona, 2 dona ... 10 dona qancha turadi.',inp:'7'},`
+dec|Integer n, i
+in|n
+fo|i = 1 to 10
+out|n & " x " & i & " = " & n * i
+ef|`);
+P('faktorial',{t:'Faktorial',h:'5 kishini navbatga necha xil usulda qo\'yish mumkin? 5! = 120.',inp:'5',d:'asg|f = 0'},`
+dec|Integer n, i, f
+in|n
+asg|f = 1
+fo|i = 1 to n
+asg|f = f * i
+ef|
+out|n & "! = " & f`);
+P('raqam',{t:'Raqamlar yig\'indisi',h:'Karta raqamini tekshirish algoritmi (Luhn) raqamlarni shunday ajratadi.',inp:'2025',d:'asg|n = n % 10'},`
+dec|Integer n, s
+in|n
+asg|s = 0
+wh|n > 0
+asg|s = s + n % 10
+asg|n = Int(n / 10)
+ew|
+out|"Raqamlar yig'indisi: " & s`);
+P('juftlar',{t:'Juft sonlar 2 dan 20 gacha',h:'Har 2 kunda gul sug\'orish jadvali. For shaklida qadam (Step) 2 qilib qo\'yiladi.',d:'fo|i = 1 to 20'},`
+dec|Integer i
+fo|i = 2 to 20, qadam 2
+out|i
+ef|`);
+P('omonat',{t:'Omonat necha yilda ikki baravar?',h:'Bank saytlaridagi omonat kalkulyatori (yiliga 20% — shartli misol).'},`
+dec|Real s
+dec|Integer yil
+asg|s = 1000000
+asg|yil = 0
+wh|s < 2000000
+asg|s = s * 1.2
+asg|yil = yil + 1
+ew|
+out|yil & " yilda ikki baravar bo'ladi"`);
+P('daraja',{t:'Darajaga ko\'tarish',h:'Har kim xabarni 2 kishiga yuborsa, n-qadamda 2^n kishi biladi.',inp:'2, 10',d:'asg|r = 0'},`
+dec|Integer a, n, i, r
+in|a
+in|n
+asg|r = 1
+fo|i = 1 to n
+asg|r = r * a
+ef|
+out|a & "^" & n & " = " & r`);
+P('tub',{t:'Tub sonmi?',h:'Internetdagi shifrlash (HTTPS) juda katta tub sonlarga asoslanadi.',inp:'13'},`
+dec|Integer n, i
+dec|Boolean tub
+in|n
+asg|tub = true
+fo|i = 2 to n - 1
+if|n % i == 0
+T|
+asg|tub = false
+ei|
+ef|
+out|n & " tubmi: " & tub`);
+/* ---------- Kalkulyator ---------- */
+P('k1',{t:'1-bosqich: ikki sonni qo\'shuvchi kalkulyator',h:'Kassadagi eng oddiy hisob: ikki narxni qo\'shish.',q:'Input oldidagi Output nima uchun kerak?',inp:'4000, 11000'},`
+dec|Real a, b, natija
+out|"Birinchi son:"
+in|a
+out|"Ikkinchi son:"
+in|b
+asg|natija = a + b
+out|"Natija: " & natija`);
+P('k2',{t:'2-bosqich: to\'rt amal (If zanjiri)',h:'Telefoningizdagi kalkulyator tugmasi bosilganda shu tanlovni qiladi.',q:'12, *, 4 kiritilsa nechta If tekshiriladi?',inp:'12, *, 4'},`
+dec|Real a, b, natija
+dec|String amal
+in|a
+in|amal
+in|b
+if|amal == "+"
+T|
+asg|natija = a + b
+F|
+if|amal == "-"
+T|
+asg|natija = a - b
+F|
+if|amal == "*"
+T|
+asg|natija = a * b
+F|
+asg|natija = a / b
+ei|
+ei|
+ei|
+out|a & " " & amal & " " & b & " = " & natija`);
+P('k3',{t:'3-bosqich: nolga bo\'lish va noto\'g\'ri amal',h:'Bank ilovasi pul o\'tkazishdan oldin xatolarni tekshiradi — avval tekshiruv, keyin amal.',q:'10, /, 0 kiritsangiz qaysi yo\'l ishlaydi? %, ni kiritsangiz-chi?',inp:'10, /, 0'},`
+dec|Real a, b, natija
+dec|String amal
+dec|Boolean togri
+asg|togri = true
+in|a
+in|amal
+in|b
+if|amal == "+"
+T|
+asg|natija = a + b
+F|
+if|amal == "-"
+T|
+asg|natija = a - b
+F|
+if|amal == "*"
+T|
+asg|natija = a * b
+F|
+if|amal == "/" and b == 0
+T|
+out|"Nolga bo'lish mumkin emas!"
+asg|togri = false
+F|
+if|amal == "/"
+T|
+asg|natija = a / b
+F|
+out|"Noma'lum amal!"
+asg|togri = false
+ei|
+ei|
+ei|
+ei|
+ei|
+if|togri
+T|
+out|a & " " & amal & " " & b & " = " & natija
+ei|`);
+P('k4',{t:'4-bosqich: qayta-qayta hisoblash (Do sikli)',h:'Haqiqiy kalkulyator bitta hisobdan keyin o\'chib qolmaydi.',q:'Kiritilgan qiymatlarda sikl necha marta aylanadi?',inp:'2, +, 3, ha, 10, *, 4, yo\'q'},`
+dec|Real a, b, natija
+dec|String amal, javob
+do|
+in|a
+in|amal
+in|b
+if|amal == "+"
+T|
+asg|natija = a + b
+F|
+if|amal == "-"
+T|
+asg|natija = a - b
+F|
+if|amal == "*"
+T|
+asg|natija = a * b
+F|
+asg|natija = a / b
+ei|
+ei|
+ei|
+out|a & " " & amal & " " & b & " = " & natija
+out|"Yana hisoblaysizmi? (ha/yo'q)"
+in|javob
+ed|javob == "ha"`);
+P('minik',{t:'Mini kalkulyator (+ va -)',h:'Kalkulyatorning eng kichik ko\'rinishi.',inp:'7, -, 2'},`
+dec|Real a, b
+dec|String amal
+in|a
+in|amal
+in|b
+if|amal == "+"
+T|
+out|a + b
+F|
+if|amal == "-"
+T|
+out|a - b
+F|
+out|"Boshqa amal"
+ei|
+ei|`);
+/* ---------- Talaba baholash ---------- */
+P('t1',{t:'1-bosqich: balldan bahoga',h:'Elektron kundalik va test markazlari ballni shunday bahoga aylantiradi (chegaralar — namuna).',q:'86 ball qaysi baho? 85 ball-chi? Chegarani tekshiring.',inp:'78',d:'if|ball > 86'},`
+dec|Integer ball
+in|ball
+if|ball >= 86
+T|
+out|"A'lo (5)"
+F|
+if|ball >= 71
+T|
+out|"Yaxshi (4)"
+F|
+if|ball >= 56
+T|
+out|"Qoniqarli (3)"
+F|
+out|"Qoniqarsiz (2)"
+ei|
+ei|
+ei|`);
+P('t2',{t:'2-bosqich: uch fan o\'rtachasi va baho',h:'Chorak bahosi bir nechta fan yoki topshiriq o\'rtachasidan chiqadi.',q:'90, 75, 88 bo\'lsa o\'rtacha nechchi va baho qanday?',inp:'90, 75, 88'},`
+dec|Real m, f, i, o
+dec|String baho
+in|m
+in|f
+in|i
+asg|o = (m + f + i) / 3
+if|o >= 86
+T|
+asg|baho = "5"
+F|
+if|o >= 71
+T|
+asg|baho = "4"
+F|
+if|o >= 56
+T|
+asg|baho = "3"
+F|
+asg|baho = "2"
+ei|
+ei|
+ei|
+out|"O'rtacha: " & o & ", baho: " & baho`);
+P('t3',{t:'3-bosqich: ballni tekshirish (0–100)',h:'Har qanday forma noto\'g\'ri ma\'lumotni qabul qilmaydi — qayta so\'raydi.',q:'120, -5, 87 kiritilsa nechta xato xabari chiqadi?',inp:'120, -5, 87'},`
+dec|Integer ball
+do|
+out|"Ball (0-100):"
+in|ball
+if|ball < 0 or ball > 100
+T|
+out|"Xato! 0 dan 100 gacha kiriting."
+ei|
+ed|ball < 0 or ball > 100
+out|"Qabul qilindi: " & ball`);
+P('t4',{t:'4-bosqich: butun sinf statistikasi',h:'O\'qituvchi jurnali: sinf o\'rtachasi, eng yuqori ball va a\'lochilar soni bir siklda hisoblanadi.',q:'4 ta talaba: 92, 67, 88, 74. A\'lochilar soni nechta chiqadi?',inp:'4, 92, 67, 88, 74'},`
+dec|Integer n, i, alo
+dec|Real ball, jami, eng
+in|n
+asg|jami = 0
+asg|eng = 0
+asg|alo = 0
+fo|i = 1 to n
+out|"Talaba " & i & " bali:"
+in|ball
+asg|jami = jami + ball
+if|ball > eng
+T|
+asg|eng = ball
+ei|
+if|ball >= 86
+T|
+asg|alo = alo + 1
+ei|
+ef|
+out|"Sinf o'rtachasi: " & jami / n
+out|"Eng yuqori ball: " & eng
+out|"A'lochilar soni: " & alo`);
+/* ---------- Bankomat ---------- */
+P('b1',{t:'1-bosqich: PIN kod, 3 ta urinish',h:'Bankomat PIN kodni 3 marta noto\'g\'ri tersangiz kartani bloklaydi.',q:'1111, 1234 kiritilsa nechta urinishda kirasiz? 1111, 2222, 3333 bo\'lsa-chi?',inp:'1111, 1234'},`
+dec|String pin
+dec|Integer urinish
+asg|urinish = 0
+do|
+out|"PIN kodni kiriting:"
+in|pin
+asg|urinish = urinish + 1
+if|pin != "1234"
+T|
+out|"Noto'g'ri PIN. Qolgan urinish: " & (3 - urinish)
+ei|
+ed|pin != "1234" and urinish < 3
+if|pin == "1234"
+T|
+out|"Xush kelibsiz!"
+F|
+out|"Karta bloklandi. Bankka murojaat qiling."
+ei|`);
+P('b2',{t:'2-bosqich: pul yechish qoidalari',h:'Bankomat uch narsani tekshiradi: summa musbatmi, mablag\' yetadimi, kupyura bilan berib bo\'ladimi.',q:'150 000, keyin 600 000, keyin 25 000 kiritib ko\'ring. Qaysi tekshiruv ishlaydi?',inp:'150000'},`
+dec|Real balans, summa
+asg|balans = 500000
+out|"Balans: " & balans
+in|summa
+if|summa <= 0
+T|
+out|"Summa musbat bo'lishi kerak"
+F|
+if|summa > balans
+T|
+out|"Mablag' yetarli emas"
+F|
+if|summa % 10000 != 0
+T|
+out|"Faqat 10 000 ga karrali summa"
+F|
+asg|balans = balans - summa
+out|"Oling: " & summa & ". Qoldiq: " & balans
+ei|
+ei|
+ei|`);
+P('b3',{t:'3-bosqich: bankomat menyusi',h:'Bankomat ekranidagi menyu siz “Chiqish”ni tanlamaguningizcha qaytib keladi.',q:'Kiritilgan qiymatlar bilan oxirgi balans qancha bo\'ladi?',inp:'1, 2, 200000, 3, 50000, 1, 0'},`
+dec|Integer tanlov
+dec|Real balans, summa
+asg|balans = 500000
+do|
+out|"1-Balans 2-Yechish 3-Qo'yish 0-Chiqish"
+in|tanlov
+if|tanlov == 1
+T|
+out|"Balans: " & balans
+F|
+if|tanlov == 2
+T|
+in|summa
+if|summa > 0 and summa <= balans
+T|
+asg|balans = balans - summa
+out|"Yechildi. Qoldiq: " & balans
+F|
+out|"Rad etildi"
+ei|
+F|
+if|tanlov == 3
+T|
+in|summa
+if|summa > 0
+T|
+asg|balans = balans + summa
+out|"Qo'yildi. Balans: " & balans
+F|
+out|"Rad etildi"
+ei|
+F|
+if|tanlov != 0
+T|
+out|"Noto'g'ri tanlov"
+ei|
+ei|
+ei|
+ei|
+ed|tanlov != 0
+out|"Xayr! Kartangizni oling."`);
+P('b4',{t:'Kommunal to\'lov: pul yetadimi?',h:'To\'lov ilovasi to\'lovdan oldin balansni tekshiradi.',inp:'120000, 150000'},`
+dec|Real balans, tolov
+in|balans
+in|tolov
+if|balans >= tolov
+T|
+asg|balans = balans - tolov
+out|"To'landi. Qoldiq: " & balans
+F|
+out|"Yetmaydi: yana " & (tolov - balans) & " so'm kerak"
+ei|`);
+/* ---------- Login ---------- */
+P('l1',{t:'1-bosqich: login va parolni birga tekshirish',h:'Har qanday saytga kirish: ikkala shart ham bajarilishi kerak — VA (and).',q:'“admin” va “qwerty2026” (kichik q) kiritilsa nima chiqadi? Nega?',inp:'admin, qwerty2026',d:'if|login == "admin" or parol == "Qwerty2026"'},`
+dec|String login, parol
+in|login
+in|parol
+if|login == "admin" and parol == "Qwerty2026"
+T|
+out|"Tizimga kirdingiz"
+F|
+out|"Login yoki parol xato"
+ei|`);
+P('l2',{t:'2-bosqich: ichma-ich tekshiruv',h:'Ichki tizimlarda (masalan, maktab admin paneli) qaysi qism xato ekanini aytish mumkin. Ochiq saytlar xavfsizlik uchun buni aytmaydi.',inp:'admin, 123'},`
+dec|String login, parol
+in|login
+in|parol
+if|login == "admin"
+T|
+if|parol == "Qwerty2026"
+T|
+out|"Xush kelibsiz"
+F|
+out|"Parol xato"
+ei|
+F|
+out|"Bunday foydalanuvchi yo'q"
+ei|`);
+P('l3',{t:'3-bosqich: 3 ta urinish va bloklash',h:'Gmail, Telegram, bank ilovalari ko\'p xato urinishdan keyin hisobni vaqtincha bloklaydi.',q:'Birinchi urinishda xato, ikkinchisida to\'g\'ri bo\'lsa — nima chiqadi?',inp:'admin, 111, admin, Qwerty2026'},`
+dec|String login, parol
+dec|Integer urinish
+dec|Boolean kirdi
+asg|urinish = 0
+asg|kirdi = false
+do|
+in|login
+in|parol
+asg|urinish = urinish + 1
+if|login == "admin" and parol == "Qwerty2026"
+T|
+asg|kirdi = true
+F|
+out|"Xato. Qolgan urinish: " & (3 - urinish)
+ei|
+ed|kirdi == false and urinish < 3
+if|kirdi
+T|
+out|"Tizimga kirdingiz"
+F|
+out|"Hisob 15 daqiqaga bloklandi"
+ei|`);
+P('l4',{t:'4-bosqich: ro\'yxatdan o\'tish',h:'Ro\'yxatdan o\'tishda parol uzunligi va “parolni takrorlang” maydoni tekshiriladi. Len() — matn uzunligi.',q:'“salom12” (7 belgi) kiritilsa qaysi xabar chiqadi?',inp:'anvar, salom123, salom123'},`
+dec|String login, parol, tasdiq
+in|login
+in|parol
+in|tasdiq
+if|Len(parol) < 8
+T|
+out|"Parol kamida 8 belgidan iborat bo'lsin"
+F|
+if|parol != tasdiq
+T|
+out|"Parollar mos emas"
+F|
+out|"Ro'yxatdan o'tdingiz, " & login & "!"
+ei|
+ei|`);
+const LESSONS=[
+/* ======================= 1 ======================= */
+{n:1,g:'a',time:`45 daqiqa`,t:`Algoritm tushunchasi va algoritmik fikrlash`,sub:`Choy damlashdan dasturgacha: algoritm nima, uning xossalari va to'rt xil yozilishi.`,
+goals:[`algoritm nima ekanini o'z so'zlaringiz bilan tushuntira olasiz`,`algoritmning 5 ta xossasini hayotiy misolda ko'rsata olasiz`,`bitta algoritmni so'z, blok-sxema, pseudokod va kod ko'rinishida taniy olasiz`,`katta masalani kichik qadamlarga bo'la olasiz`],
+secs:[
+{h:`Boshlanish`,blocks:[
+{k:'hook',t:`Bugun ertalab maktabga kelguncha siz kamida 10 ta algoritm bajardingiz.`,s:`Uyg'onish, yuvinish, kiyinish, nonushta, ko'chadan o'tish... Har birida aniq qadamlar va aniq tartib bor. Siz ularni o'ylamasdan bajarasiz — chunki algoritm miyangizda allaqachon “yozilgan”.`},
+{k:'p',html:`<p><b>Algoritm</b> — biror maqsadga yetish uchun bajariladigan <b>aniq</b> va <b>tartibli</b> qadamlar ketma-ketligi.</p><p>Kompyuter aqlli emas — u faqat juda tez va juda itoatkor. U siz bergan qadamlarni <b>so'zma-so'z</b> bajaradi: qadam tushib qolsa yoki noaniq bo'lsa, natija chiqmaydi. Shuning uchun dasturlash — avvalo to'g'ri algoritm tuzish san'ati.</p>`},
+{k:'ana',html:`<p style="margin:0"><b>Algoritm — bu retsept.</b> Osh retseptida masalliqlar (kiruvchi ma'lumotlar), qadamlar (buyruqlar) va tayyor osh (natija) bor. “Ozgina tuz sol” degan retsept yomon — kimdir bir chimdim, kimdir bir qoshiq soladi. Yaxshi retsept: “1 choy qoshiq tuz sol”. Kompyuterga ham xuddi shunday aniq ko'rsatma kerak.</p>`}]},
+{h:`Algoritmning 5 xossasi`,blocks:[
+{k:'cards',items:[[`1. Aniqlik`,`Har bir qadam bir xil tushuniladi. “Ozgina kut” emas — “5 daqiqa kut”.`],[`2. Diskretlik`,`Algoritm alohida qadamlarga bo'lingan. Zinapoya kabi: bir pog'onadan keyingisiga.`],[`3. Natijaviylik`,`Chekli qadamdan keyin natija beradi va tugaydi. Cheksiz davom etadigan retsept — algoritm emas.`],[`4. Ommaviylik`,`Bir xil turdagi ko'p masalaga ishlaydi. Yig'ish algoritmi 2+3 ga ham, 4000+11000 ga ham mos.`],[`5. Tushunarlilik`,`Bajaruvchi biladigan buyruqlardan tuzilgan. Kompyuter “mazali qil”ni bilmaydi, “a + b ni hisobla”ni biladi.`]]},
+{k:'tip',v:'brain',t:`Eslab qolish usuli:`,html:`<b>A-D-N-O-T</b> — “<b>A</b>ziz <b>D</b>o'stim <b>N</b>onni <b>O</b>lib <b>T</b>ez kel”. Har bir bosh harf — bitta xossa.`}]},
+{h:`Algoritmik fikrlash: 4 ko'nikma`,blocks:[
+{k:'p',html:`<p>Algoritmik fikrlash — muammoni kompyuter hal qila oladigan qilib o'ylash. U to'rt ko'nikmadan iborat. Misol: <b>sinf bayramini tashkil qilish</b>.</p>`},
+{k:'cards',items:[[`Dekompozitsiya`,`Katta ishni kichiklarga bo'lish: taklifnoma, dasturxon, musiqa, bezak.`],[`Qonuniyatni topish`,`O'xshash qismlarni ko'rish: har bir mehmonga bir xil xabar yuboriladi — faqat ism o'zgaradi.`],[`Abstraksiya`,`Muhim bo'lmagan narsani tashlab yuborish: sharlarning aniq rangi emas, soni muhim.`],[`Algoritm tuzish`,`Qadamlarni tartib bilan yozish: 1) ro'yxat tuz, 2) xabar yubor, 3) javoblarni sana...`]]}]},
+{h:`Bitta algoritm — to'rt xil yozuv`,blocks:[
+{k:'table',head:[`Usul`,`Qanday ko'rinadi`,`Qachon qulay`],rows:[[`So'z bilan`,`“Ikki sonni so'ra, ularni qo'sh, javobni ayt”`,`Odamga tushuntirishda`],[`Blok-sxema`,`Shakllar va strelkalar (Flowgorithm)`,`Mantiqni ko'z bilan ko'rishda`],[`Pseudokod`,`KIRIT a, KIRIT b, s ← a + b, CHIQAR s`,`Kod yozishdan oldin reja tuzishda`],[`Dastur kodi`,`JavaScript, Python, C#...`,`Kompyuterda ishga tushirishda`]]},
+{k:'cmp',intro:`<p>Quyida bitta algoritmning uch ko'rinishi yonma-yon. Telefonda “Sxema / Pseudokod / Kod” tugmalari bilan almashtiring. <b>“Keyingi qadam”</b>ni bosing — uchala ko'rinishda ham aynan bir joy yonadi.</p>`,ids:['yig1']},
+{k:'tip',t:`Muhim g'oya:`,html:`til (JS, Python, C#) o'zgaradi — algoritm o'zgarmaydi. Algoritmni bilgan odam istalgan tilni tez o'rganadi.`}]},
+{h:`Algoritmning 3 turi`,blocks:[
+{k:'cards',items:[[`Chiziqli`,`Qadamlar birin-ketin, bir martadan bajariladi. Misol: choy damlash.`],[`Tarmoqlanuvchi`,`Shartga qarab yo'l tanlanadi. Misol: “yomg'ir yog'sa — soyabon ol”.`],[`Takrorlanuvchi`,`Qadamlar shart bajarilguncha qaytariladi. Misol: “misollar tugaguncha — yech”.`]]},
+{k:'p',html:`<p>Bu uch tur keyingi darslarning har birida alohida o'rganiladi. Har qanday dastur, hatto Telegram yoki o'yin ham — shu uchtasining birikmasi.</p>`}]},
+{h:`Mashq: kundalik algoritmlarni yig'ing`,blocks:[{k:'dnd',intro:`<p>Bu mashqlarda kod yo'q — oddiy hayotiy qadamlar. Ularni to'g'ri tartibga qo'ying. Sudrash uchun chapdagi rangli belgidan ushlang yoki shunchaki blokni bosing. Ba'zi mashqlarda bitta <b>bema'ni blok</b> yashiringan — uni ishlatmang.</p>`,ids:['choy','kocha','zaryad','uyvaz']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Qadamni tashlab ketish`,`Biz uchun “o'z-o'zidan tushunarli” qadamlar kompyuter uchun mavjud emas.`,`Har bir qadamni, hatto eng oddiyini ham yozing: “choynakka suv quy” qadami bo'lmasa, qaynatadigan narsa yo'q.`],[`Noaniq buyruq`,`“Ozgina”, “tezroq”, “kerak bo'lsa” — kompyuter bularni o'lchay olmaydi.`,`Aniq son va shart yozing: “5 daqiqa”, “agar zaryad 20% dan kam bo'lsa”.`],[`Tartibni chalkashtirish`,`Hamma qadam bor, lekin noto'g'ri tartibda.`,`Har bir qadam uchun so'rang: “Bundan oldin nima bo'lishi shart?”`],[`To'xtash sharti yo'q`,`“Kut” — qachongacha? Algoritm hech qachon tugamaydi.`,`Har takrorda chiqish shartini yozing: “toki chiroq qizil — kut”.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Algoritm nima?`,[`Kompyuter dasturi`,`Maqsadga yetish uchun aniq va tartibli qadamlar ketma-ketligi`,`Matematik formula`,`Blok-sxema shakli`],1,`Algoritm — qadamlar ketma-ketligi. U kodsiz ham mavjud: retsept ham algoritm.`],
+[`“Ozgina tuz sol” buyrug'i qaysi xossani buzadi?`,[`Diskretlik`,`Ommaviylik`,`Aniqlik`,`Natijaviylik`],2,`“Ozgina” har kim uchun har xil — buyruq aniq emas.`],
+[`Katta masalani kichik qismlarga bo'lish nima deyiladi?`,[`Abstraksiya`,`Dekompozitsiya`,`Kompilyatsiya`,`Validatsiya`],1,`Dekompozitsiya — “bo'lib tashla, keyin hukmronlik qil”.`],
+[`“Yomg'ir yog'sa soyabon ol, aks holda olma” — qaysi tur?`,[`Chiziqli`,`Tarmoqlanuvchi`,`Takrorlanuvchi`,`Hech qaysi`],1,`Shartga qarab yo'l tanlanadi — tarmoqlanish.`],
+[`Bitta algoritmni JS va Python'da yozsak, nima o'zgaradi?`,[`Algoritm`,`Faqat yozilish (sintaksis)`,`Natija`,`Hammasi`],1,`Mantiq bir xil qoladi, faqat til qoidalari farq qiladi.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`“Robot-o'qituvchi” o'yini (kompyutersiz)`,`O'quvchilar sizga “stulga o'tir” algoritmini aytadi. Siz robotdek so'zma-so'z bajarasiz: “o'tir” desa — polga o'tirasiz. Kulgi bilan aniqlik zarurligi esda qoladi.`],[`Juftlikda “sendvich” algoritmi`,`Bir o'quvchi qadamlarni yozadi, ikkinchisi faqat yozilganini bajaradi (qog'ozda). Keyin rollar almashadi.`],[`Xatoni nishonlang`,`Noto'g'ri algoritm topgan o'quvchini maqtang: “Zo'r, sen xatoni topding — dasturchilar kunining yarmi shu bilan o'tadi”. Bu xatodan qo'rquvni kamaytiradi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Algoritm = aniq + tartibli qadamlar.`,`5 xossa: aniqlik, diskretlik, natijaviylik, ommaviylik, tushunarlilik.`,`3 tur: chiziqli, tarmoqlanuvchi, takrorlanuvchi.`,`Til o'zgaradi — algoritm o'zgarmaydi.`]}]}]},
+/* ======================= 2 ======================= */
+{n:2,g:'a',time:`45 daqiqa`,t:`Flowgorithm interfeysi va blok-sxema elementlari`,sub:`Oyna qismlari, shakllarni qo'shish, tahrirlash, ishga tushirish va har bir shakl nimani anglatadi.`,
+goals:[`Flowgorithm oynasining asosiy qismlarini topa olasiz`,`shakl qo'shish, tahrirlash, o'chirish va dasturni ishga tushirishni bilasiz`,`har bir shaklni ko'rib, uning vazifasini ayta olasiz`,`birinchi dasturingizni yig'asiz`],
+secs:[
+{h:`Flowgorithm nima?`,blocks:[
+{k:'hook',t:`Kod yozmasdan dasturlash mumkinmi? Ha — rasm chizib.`,s:`Flowgorithm — bepul dastur. Unda dastur blok-sxema ko'rinishida “chiziladi” va darhol ishga tushiriladi. Xato ham sintaksis bilan emas, mantiq bilan bog'liq bo'ladi — yangi boshlovchi uchun eng qulay yo'l.`},
+{k:'cards',items:[[`Chizasiz`,`Shakllarni strelkalar ustiga qo'shasiz — nuqta-vergul unutilmaydi.`],[`Ishga tushirasiz`,`Sxema qadamma-qadam bajariladi, joriy shakl rang bilan belgilanadi.`],[`Kodni ko'rasiz`,`Manba kodi oynasida (Source Code Viewer) xuddi shu sxema JavaScript, Python, C# va boshqa tillarda ko'rinadi.`]]}]},
+{h:`Oyna qismlari`,blocks:[
+{k:'ui'},
+{k:'table',head:[`№`,`Qism`,`Nima uchun`],rows:[[`1`,`Menyu`,`Fayl ochish/saqlash (.fprg), funksiya qo'shish, sozlamalar.`],[`2`,`Asboblar paneli`,`Ishga tushirish, pauza, qadamma-qadam bajarish, to'xtatish va tezlikni boshqarish.`],[`3`,`Blok-sxema maydoni`,`Dastur shu yerda chiziladi. Yangi faylda faqat Main va End bor.`],[`4`,`Konsol`,`Dastur ishga tushganda kiritish va chiqarish shu oynada bo'ladi.`],[`5`,`Variable Watch`,`O'zgaruvchilarning joriy qiymatini ko'rsatadi — xato qidirishda eng yaxshi yordamchi.`]]},
+{k:'tip',t:`Eslatma:`,html:`oyna sxemasi soddalashtirilgan. Flowgorithm versiyasiga qarab tugma va menyular joylashuvi biroz farq qilishi mumkin.`}]},
+{h:`Asosiy harakatlar`,blocks:[
+{k:'cards',items:[[`Shakl qo'shish`,`Sichqonchani chiziq ustiga olib boring — u to'q sariq rangga kiradi. Ikki marta yoki o'ng tugma bilan bosing → shakllar menyusi.`],[`Tahrirlash`,`Shakl ustiga ikki marta bosing — xossalar oynasi ochiladi (o'zgaruvchi nomi, ifoda...).`],[`O'chirish va ko'chirish`,`Shaklni tanlab, Delete. Nusxa olish/qirqib qo'yish ham ishlaydi.`],[`Ishga tushirish`,`Asboblar panelidagi Run tugmasi. Sekin ko'rish uchun tezlikni kamaytiring yoki qadamma-qadam bajaring.`],[`Saqlash`,`Fayl .fprg kengaytmasida saqlanadi. Fayl nomini ma'noli qiling: salom.fprg.`]]}]},
+{h:`Blok-sxema shakllari`,blocks:[
+{k:'p',html:`<p>Har bir shakl — bitta buyruq. Shakl ko'rinishi uning vazifasini aytadi: <b>parallelogramm</b> — ma'lumot kirishi/chiqishi, <b>romb</b> — savol, <b>olti burchak</b> — takrorlash.</p>`},
+{k:'shapes'},
+{k:'tip',v:'brain',t:`Rang bilan eslab qolish:`,html:`ko'k — <b>kiradi</b> (Input, osmondan tushgan ma'lumot), yashil — <b>chiqadi</b> (Output, “yashil chiroq — tayyor”), qizil romb — <b>to'xta va o'yla</b> (If), binafsha — <b>aylanib qaytadi</b> (sikl). Bu sayt Flowgorithm ranglariga yaqin ranglardan foydalanadi.`}]},
+{h:`Birinchi dastur: salomlashish`,blocks:[
+{k:'cmp',intro:`<p>Flowgorithm'da quring: Main va End orasiga <b>Declare</b> (String ism), <b>Output</b>, <b>Input</b>, yana <b>Output</b>. Keyin bu yerda “Keyingi qadam” bilan solishtiring.</p>`,ids:['salom']},
+{k:'tip',t:`Diqqat:`,html:`Input shaklida so'rov matni yozilmaydi. Foydalanuvchi nimani kiritishni bilishi uchun Input oldidan albatta Output qo'ying.`}]},
+{h:`Mashq: shakllarni to'g'ri tartibda qo'ying`,blocks:[{k:'dnd',ids:['salom','yig1','yuza']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Declare'siz o'zgaruvchi`,`Flowgorithm o'zgaruvchi qayerdan kelganini bilmaydi.`,`Har o'zgaruvchi avval Declare shaklida yaratiladi.`],[`Matnni qo'shtirnoqsiz yozish`,`Salom deb yozilsa, Flowgorithm uni o'zgaruvchi nomi deb o'ylaydi.`,`Matn doim qo'shtirnoqda: "Salom".`],[`Input oldida so'rov yo'q`,`Ekran bo'sh, foydalanuvchi nima kiritishni bilmaydi.`,`Avval Output "Ismingiz?" — keyin Input ism.`],[`Declare va Assign'ni adashtirish`,`Ikkalasi ham to'rtburchak.`,`Declare ichida chiziqlar bor — u faqat yaratadi. Assign qiymat yozadi.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Foydalanuvchidan ma'lumot olish uchun qaysi shakl?`,[`Output`,`Assign`,`Input`,`Declare`],2,`Input — parallelogramm, ma'lumot dasturga “kiradi”.`],
+[`Romb (If) shakli nimani bildiradi?`,[`Takrorlash`,`Savol / shart`,`Chiqarish`,`Dastur boshi`],1,`Romb — shart: javob True yoki False.`],
+[`Yangi faylda qaysi shakllar avtomatik bo'ladi?`,[`Main va End`,`Input va Output`,`Declare va Assign`,`Hech qaysi`],0,`Har dastur Main bilan boshlanib, End bilan tugaydi.`],
+[`O'zgaruvchilarning joriy qiymatini qayerda ko'rasiz?`,[`Konsolda`,`Variable Watch oynasida`,`Menyuda`,`Fayl nomida`],1,`Variable Watch — xatoni topishda eng foydali oyna.`],
+[`Declare shaklini Assign'dan qanday ajratasiz?`,[`Rangidan`,`Ichidagi gorizontal va vertikal chiziqdan`,`Kattaligidan`,`Farqi yo'q`],1,`Rang ikkalasida ham bir xil bo'lishi mumkin — chiziqlar asosiy farq.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`“Men qilaman — biz qilamiz — siz qilasiz”`,`Avval proyektorda o'zingiz salomlashish dasturini yig'ing, keyin sinf bilan birga ikkinchisini, so'ng o'quvchilar mustaqil uchinchisini.`],[`Shakl kartochkalari`,`Qog'ozdan shakllar kesib, doskaga magnit bilan yopishtiring. O'quvchilar kartochkani to'g'ri joyga qo'yadi — bu saytdagi drag & drop'ning “jonli” varianti.`],[`2 daqiqalik takrorlash`,`Har dars boshida 3 ta shaklni ko'rsatib, nomini so'rang. Qisqa, lekin muntazam takror uzoq xotiraga o'tkazadi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Shakl qo'shish: chiziq to'q sariq bo'lganda ikki marta yoki o'ng tugma bilan bosing.`,`Input — kiradi, Output — chiqadi, Assign — yozadi, Declare — yaratadi.`,`Input oldidan doim so'rov (Output).`,`Variable Watch — xato qidiruvchining eng yaqin do'sti.`]}]}]},
+/* ======================= 3 ======================= */
+{n:3,g:'a',time:`45 daqiqa`,t:`Dasturlash tushunchalari: dastur, buyruq, kod va mantiq`,sub:`Kompyuter qanday “o'ylaydi”: buyruqlar, kod, pseudokod va mantiqiy amallar VA / YOKI / EMAS.`,
+goals:[`dastur, buyruq, kod va mantiq tushunchalarini farqlaysiz`,`sintaksis xatosi bilan mantiqiy xatoni ajrata olasiz`,`and, or, not amallarini hayotiy misolda qo'llaysiz`,`blok-sxemani pseudokod va kodga “tarjima” qila olasiz`],
+secs:[
+{h:`To'rt asosiy tushuncha`,blocks:[
+{k:'hook',t:`Kompyuter — dunyodagi eng itoatkor, lekin eng “sodda” xodim.`,s:`U hech qachon charchamaydi va xato hisoblamaydi. Lekin siz “choy keltir” desangiz, piyolasiz, issiq choyni qo'lida olib keladi. Unga hamma narsani aytish kerak.`},
+{k:'cards',items:[[`Dastur`,`Kompyuter bajaradigan buyruqlar to'plami. Retseptlar kitobidagi bitta retsept.`],[`Buyruq`,`Bitta aniq ko'rsatma. Flowgorithm'da bitta shakl = bitta buyruq.`],[`Kod`,`Dasturning ma'lum tilda yozilgan matni. Bitta retsept o'zbekcha, inglizcha yoki ruscha yozilishi mumkin.`],[`Mantiq`,`Qaror qabul qilish qoidalari: qachon nima qilinadi. Shartlar, VA, YOKI, EMAS.`]]},
+{k:'ana',html:`<p style="margin:0"><b>Pseudokod</b> — “odam tilidagi kod”. U kompyuter uchun emas, siz uchun: kod yozishdan oldin rejani o'zbekcha tuzib olasiz. Bino qurishdan oldingi chizma kabi.</p>`}]},
+{h:`Kompyuter qanday bajaradi?`,blocks:[
+{k:'cards',items:[[`Yuqoridan pastga`,`Buyruqlar strelka yo'nalishida birin-ketin bajariladi.`],[`So'zma-so'z`,`Kompyuter niyatingizni emas, yozganingizni bajaradi.`],[`Xotira bilan`,`Qiymatlar o'zgaruvchilarda saqlanadi va kerak bo'lganda o'qiladi.`]]},
+{k:'table',head:[`Xato turi`,`Nima bo'ladi`,`Misol`],rows:[[`Sintaksis xatosi`,`Dastur umuman ishga tushmaydi`,`Qo'shtirnoq yopilmagan: "Salom`],[`Mantiqiy xato`,`Dastur ishlaydi, lekin natija noto'g'ri`,`O'rtacha = a + b + c / 3 (qavs yo'q)`],[`Ishlash vaqtidagi xato`,`Dastur o'rtada to'xtaydi`,`Nolga bo'lish`]]},
+{k:'tip',v:'brain',t:`Psixologik maslahat:`,html:`xato xabari — kompyuterning “yordam so'rashi”, sizni baholashi emas. Professional dasturchilar ham har kuni yuzlab xato ko'radi.`}]},
+{h:`Mantiq: VA, YOKI, EMAS`,blocks:[
+{k:'p',html:`<p>Ko'p qarorlar bir nechta shartga bog'liq. Ularni birlashtirish uchun uchta mantiqiy amal bor. Flowgorithm'da ular <code>and</code>, <code>or</code>, <code>not</code> deb yoziladi; JavaScript va C#da <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>.</p>`},
+{k:'truth'},
+{k:'table',head:[`A`,`B`,`A and B`,`A or B`],rows:[[`true`,`true`,`true`,`true`],[`true`,`false`,`false`,`true`],[`false`,`true`,`false`,`true`],[`false`,`false`,`false`,`false`]]},
+{k:'tip',t:`Oson qoida:`,html:`<b>and</b> — “talabchan ota”: ikkala shart ham bajarilsin. <b>or</b> — “mehribon buvi”: bittasi bo'lsa ham yetadi.`}]},
+{h:`Yonma-yon: blok-sxema → pseudokod → kod`,blocks:[{k:'cmp',ids:['kino','parol1']}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['kino','parol1','juft']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`and o'rniga or`,`“12 yoshdan katta YOKI pul bor” — 5 yoshli bola ham pul bilan chipta oladi.`,`Ikkala shart ham shart bo'lsa — and.`],[`= va == ni adashtirish`,`Kodda = qiymat yozadi, == taqqoslaydi.`,`Shartda doim ==: if (parol === "1234").`],[`Katta-kichik harf`,`"Qwerty" va "qwerty" — kompyuter uchun turli matnlar.`,`Parol va loginlarda harflarni aniq kiriting.`],[`Pseudokodni “ortiqcha ish” deb tashlash`,`Rejasiz yozilgan kod tez chalkashadi.`,`Avval 3–5 qator pseudokod, keyin kod.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Flowgorithm'da bitta shakl nimaga teng?`,[`Bitta dasturga`,`Bitta buyruqqa`,`Bitta o'zgaruvchiga`,`Bitta faylga`],1,`Har shakl — bitta buyruq.`],
+[`Dastur ishlaydi, lekin javob noto'g'ri. Bu qaysi xato?`,[`Sintaksis`,`Mantiqiy`,`Internet xatosi`,`Xato emas`],1,`Kod to'g'ri yozilgan, ammo mantiq xato.`],
+[`true and false = ?`,[`true`,`false`],1,`and ikkala tomon ham true bo'lishini talab qiladi.`],
+[`true or false = ?`,[`true`,`false`],0,`or uchun bittasi true bo'lsa yetarli.`],
+[`Pseudokod kim uchun yoziladi?`,[`Kompyuter uchun`,`Odam uchun — rejalashtirishga`,`Faqat o'qituvchi uchun`,`Internet uchun`],1,`Pseudokod kompyuterda ishlamaydi — u fikrni tartibga soladi.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Mantiq eshigi o'yini`,`Ikki o'quvchi “A” va “B” bo'ladi, qo'l ko'tarsa — true. Sinf “and” yoki “or” natijasini aytadi. 3 daqiqada haqiqat jadvali yodlanadi.`],[`Tarjimonlar`,`Guruhlarga bitta blok-sxema bering: 1-guruh pseudokodga, 2-guruh JS'ga, 3-guruh Python'ga “tarjima” qiladi. Keyin solishtiriladi — mantiq bir xil ekanini o'zlari ko'radi.`],[`“Xatoni top” kartalari`,`Har kartada ataylab xato qilingan kichik dastur. Kim tez topadi — u keyingi kartani o'zi yozadi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Dastur = buyruqlar; kod = dasturning tildagi yozuvi; mantiq = qaror qoidalari.`,`Sintaksis xatosi ishga tushirmaydi, mantiqiy xato noto'g'ri javob beradi.`,`and — ikkalasi ham, or — kamida bittasi, not — teskarisi.`,`Pseudokod — kod oldidan reja.`]}]}]},
+/* ======================= 4 ======================= */
+{n:4,g:'a',time:`50 daqiqa`,t:`O'zgaruvchilar va ma'lumot turlari`,sub:`O'zgaruvchi — nomli quti. Integer, Real, String, Boolean; nomlash qoidalari va qiymat berish.`,
+goals:[`o'zgaruvchi nima ekanini “quti” misolida tushuntirasiz`,`to'rt turdan mosini tanlaysiz`,`to'g'ri va ma'noli nom berasiz`,`x = x + 1 nimani anglatishini bilasiz`],
+secs:[
+{h:`O'zgaruvchi nima?`,blocks:[
+{k:'hook',t:`Telefoningizdagi kontaktlar: “Onam” degan nom ostida raqam saqlanadi.`,s:`Raqam o'zgarsa ham, nom o'sha-o'sha. O'zgaruvchi ham xuddi shunday: <b>nom</b> doimiy, <b>qiymat</b> o'zgarishi mumkin.`},
+{k:'ana',html:`<p style="margin:0"><b>O'zgaruvchi — yorliqli quti.</b> Yorliqda nomi (<code>ball</code>), ichida qiymati (<code>85</code>). <b>Tur</b> — qutining shakli: tuxum qutisiga olma sig'maydi. Integer qutiga 2.5 sig'maydi.</p>`}]},
+{h:`To'rt asosiy tur`,blocks:[
+{k:'table',head:[`Flowgorithm`,`Nima saqlaydi`,`Hayotiy misol`,`JS / Python / C#`],rows:[[`<b>Integer</b>`,`Butun son: 5, -12, 0`,`Sinfdagi o'quvchilar soni, yosh`,`number / int / int`],[`<b>Real</b>`,`Kasr son: 3.5, -0.25`,`Narx, harorat, o'rtacha baho`,`number / float / double`],[`<b>String</b>`,`Matn: "Anvar", "+"`,`Ism, parol, manzil`,`string / str / string`],[`<b>Boolean</b>`,`Faqat true yoki false`,`Tizimga kirdimi? To'landimi?`,`boolean / bool / bool`]]},
+{k:'tip',t:`Tur tanlash savoli:`,html:`“Bu narsani sanaymanmi (Integer), o'lchaymanmi (Real), o'qiymanmi (String) yoki ha/yo'q deb javob beramanmi (Boolean)?”`}]},
+{h:`Nom berish qoidalari`,blocks:[
+{k:'table',head:[`Qoida`,`To'g'ri`,`Noto'g'ri`],rows:[[`Harf bilan boshlanadi`,`ball1`,`1ball`],[`Bo'sh joy yo'q`,`umumiyBall, umumiy_ball`,`umumiy ball`],[`Ma'noli`,`narx, yosh`,`x1, aaa`],[`Kalit so'z emas`,`sikl_soni`,`if, while`]]}]},
+{h:`Qiymat berish (Assign)`,blocks:[
+{k:'p',html:`<p><code>ball = ball + 10</code> — bu matematik tenglama emas! O'qilishi: <b>“ball ning hozirgi qiymatini ol, 10 qo'sh, natijani yana ball ga yoz”</b>. O'ng tomon avval hisoblanadi, keyin chapga yoziladi.</p>`},
+{k:'cmp',ids:['ball','swap']},
+{k:'tip',v:'brain',t:`Bashorat qilish nega kerak?`,html:`taxmin qilib, keyin tekshirganingizda miya “kutilgan” va “haqiqiy” natijani solishtiradi. Farq bo'lsa — aynan o'sha joy esda qoladi. Bu taxminsiz o'qishdan ancha samarali.`}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['ball','swap','chegirma']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`O'zgaruvchini e'lon qilmaslik`,`Kompyuter xotiradan joy ajratmagan.`,`Avval Declare, keyin ishlatish.`],[`Noto'g'ri tur`,`Integer ga 2.5 kiritilsa xato; narx uchun Integer — tiyinlar yo'qoladi.`,`Kasr bo'lishi mumkin bo'lsa — Real.`],[`Raqamni matn sifatida saqlash`,`"5" & "3" = "53", 8 emas.`,`Hisoblanadigan narsa — son turi.`],[`Almashtirishda qiymat yo'qolishi`,`a = b qilinsa, a ning eski qiymati o'chadi.`,`Uchinchi “vaqtinchalik” quti t ishlating.`],[`= ni tenglik deb o'qish`,`x = x + 1 “mumkin emas” bo'lib ko'rinadi.`,`“x ga yangi qiymat yoz” deb o'qing.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`O'rtacha baho uchun qaysi tur?`,[`Integer`,`Real`,`String`,`Boolean`],1,`O'rtacha kasr bo'lishi mumkin: 4.67.`],
+[`Foydalanuvchi to'lov qildimi — qaysi tur?`,[`String`,`Integer`,`Boolean`,`Real`],2,`Ha/yo'q savoli — Boolean.`],
+[`ball = 5; ball = ball * 2; ball = ball - 3. Natija?`,[`7`,`10`,`2`,`5`],0,`5 → 10 → 7.`],
+[`Qaysi nom to'g'ri?`,[`2son`,`umumiy narx`,`umumiyNarx`,`if`],2,`Harf bilan boshlanadi, bo'sh joysiz, kalit so'z emas.`],
+[`"5" & "3" Flowgorithm'da nima beradi?`,[`8`,`53`,`Xato`,`15`],1,`& matnlarni ulaydi.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Haqiqiy qutilar`,`3 ta karton quti, yorliqlar va qog'ozdagi qiymatlar. “a = b” buyrug'ida a qutidagi qog'ozni tashlab, b dagidan nusxa yozasiz. Almashtirish masalasi 2 daqiqada tushuniladi.`],[`Iz-jadval (trace table)`,`Doskada ustunlar: qadam | ball | ekran. O'quvchilar har qadamda qiymatni yozadi, keyin saytdagi Variable Watch bilan solishtiradi.`],[`Tur bingo`,`Siz so'z aytasiz (“telefon raqami”, “bo'y uzunligi”), o'quvchilar kartochkadagi turni ko'taradi. Bahsli holatlarni muhokama qiling.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`O'zgaruvchi = nom + qiymat + tur.`,`Integer — sanash, Real — o'lchash, String — matn, Boolean — ha/yo'q.`,`Assign: o'ng tomon hisoblanadi → chapga yoziladi.`,`Almashtirish uchun uchinchi o'zgaruvchi kerak.`]}]}]},
+];
+LESSONS.push(
+/* ======================= 5 ======================= */
+{n:5,g:'b',time:`45 daqiqa`,t:`Chiziqli algoritmlar`,sub:`Kirit → Hisobla → Chiqar. Formulalar, qavslar, birliklar va hisob-kitob dasturlari.`,
+goals:[`chiziqli algoritmni taniysiz va tuzasiz`,`“Kirit → Hisobla → Chiqar” andozasini qo'llaysiz`,`formulani to'g'ri yozasiz: qavs, amallar tartibi`,`hayotiy hisob-kitobni dasturga aylantirasiz`]
+,secs:[
+{h:`Chiziqli algoritm nima?`,blocks:[
+{k:'hook',t:`Konveyer: har bir detal bir xil yo'ldan, bir xil tartibda o'tadi.`,s:`Chiziqli algoritmda ham shunday: hech qanday tanlov yo'q, hech narsa takrorlanmaydi. Qadamlar yuqoridan pastga bir martadan bajariladi.`},
+{k:'cards',items:[[`1. Kirit (Input)`,`Kerakli ma'lumotlarni olamiz: narx, foiz, masofa.`],[`2. Hisobla (Assign)`,`Formula bo'yicha natijani topamiz.`],[`3. Chiqar (Output)`,`Natijani tushunarli qilib ko'rsatamiz: “Yangi narx: 200000 so'm”.`]]},
+{k:'tip',v:'brain',t:`“KHCh” andozasi:`,html:`har qanday hisob masalasini ko'rganda o'zingizdan 3 savol so'rang: <b>Nimani kiritaman? Nimani hisoblayman? Nimani chiqaraman?</b> Javoblar tayyor bo'lsa — sxema ham tayyor.`}]},
+{h:`Amallar tartibi`,blocks:[
+{k:'table',head:[`Ustuvorlik`,`Amallar`,`Misol`,`Natija`],rows:[[`1`,`( ) qavslar`,`(2 + 3) * 4`,`20`],[`2`,`^ daraja`,`2 ^ 3`,`8`],[`3`,`* / %`,`2 + 3 * 4`,`14`],[`4`,`+ -`,`10 - 4 - 3`,`3`]]},
+{k:'tip',t:`Qoida:`,html:`shubha bo'lsa — qavs qo'ying. Ortiqcha qavs xato emas, yetishmagan qavs — xato.`}]},
+{h:`Yonma-yon misollar`,blocks:[{k:'cmp',ids:['yuza','chegirma','selsiy','vaqt']}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['pitsa','ortacha','taksi','sekund','yuza','chegirma','selsiy','vaqt']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Hisob kiritishdan oldin`,`a + b hisoblanganda a va b hali 0.`,`Tartib: avval Input, keyin Assign.`],[`Qavs yo'q`,`a + b + c / 3 faqat c ni bo'ladi.`,`(a + b + c) / 3.`],[`Foizni noto'g'ri hisoblash`,`narx - foiz — 250000 - 20 = 249980.`,`narx - narx * foiz / 100.`],[`Birliklar aralashgan`,`Metr va santimetr bir formulada.`,`Avval bir birlikka keltiring, natijada birlikni yozing.`],[`Natijani chiqarishni unutish`,`Hisoblandi, lekin ekranda hech narsa yo'q.`,`Har bir chiziqli algoritm Output bilan tugasin.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Chiziqli algoritmda nechta yo'l bor?`,[`Bitta`,`Ikkita`,`Shartga bog'liq`,`Cheksiz`],0,`Tanlov ham, takror ham yo'q — bitta yo'l.`],
+[`2 + 3 * 4 = ?`,[`20`,`14`,`24`,`9`],1,`Avval ko'paytirish: 3 * 4 = 12, keyin 2 + 12.`],
+[`250 000 dan 10% chegirma formulasi?`,[`250000 - 10`,`250000 * 10`,`250000 - 250000 * 10 / 100`,`250000 / 10`],2,`Foiz summasini topib, narxdan ayiramiz.`],
+[`5000 soniya necha to'liq soat?`,[`1`,`1.38`,`83`,`5`],0,`Int(5000 / 3600) = 1, qoldiq 1400 soniya.`],
+[`7 % 3 = ?`,[`2`,`1`,`2.33`,`0`],1,`% — bo'lishdagi qoldiq: 7 = 2·3 + 1.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Hayotdan masala yig'ish`,`Dars boshida o'quvchilardan kundalik hisoblarni so'rang (telefon tarifi, cho'ntak puli). Eng qiziqarlisini birgalikda sxemaga aylantiring — mavzu “ularniki” bo'ladi.`],[`Qisman yechilgan misol`,`Sxemaning yarmini bering, qolganini o'quvchilar to'ldiradi. Har keyingi misolda tayyor qism kamayadi (scaffolding).`],[`Kalkulyator bilan tekshirish`,`Dastur natijasini telefon kalkulyatori bilan solishtirish — o'z ishini tekshirish odatini shakllantiradi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Chiziqli = bir yo'l, bir martadan.`,`Andoza: Kirit → Hisobla → Chiqar.`,`Shubha bo'lsa — qavs.`,`Int() — butun qism, % — qoldiq.`]}]}]},
+/* ======================= 6 ======================= */
+{n:6,g:'b',time:`50 daqiqa`,t:`Tarmoqlanuvchi algoritmlar va shartlar`,sub:`If, True/False tarmoqlari, taqqoslash, ichma-ich shartlar va If zanjiri.`,
+goals:[`If shaklini to'g'ri ishlatasiz va True/False yo'llarini tushunasiz`,`6 ta taqqoslash operatorini qo'llaysiz`,`ichma-ich va zanjir If tuzasiz`,`chegara qiymatlarni (>= yoki >) to'g'ri tanlaysiz`],
+secs:[
+{h:`Yo'l ayrilishi`,blocks:[
+{k:'hook',t:`Navigator: “Tirbandlik bormi? Bo'lsa — aylanib o't, bo'lmasa — to'g'ri yur”.`,s:`Dastur ham har kuni minglab shunday qaror qabul qiladi. Buning uchun bitta shakl bor — romb (If).`},
+{k:'cards',items:[[`Savol`,`If ichida shart yoziladi: ball >= 86. Javob faqat True yoki False.`],[`True tarmog'i`,`Shart bajarilsa. Flowgorithm'da — o'ngda.`],[`False tarmog'i`,`Shart bajarilmasa. Flowgorithm'da — chapda. Bo'sh qolishi ham mumkin.`],[`Qo'shilish nuqtasi`,`Ikkala yo'l yana bitta nuqtada uchrashadi va dastur davom etadi.`]]}]},
+{h:`Taqqoslash operatorlari`,blocks:[{k:'table',head:[`Flowgorithm`,`Ma'nosi`,`Misol`,`JS`],rows:[[`==`,`teng`,`amal == "+"`,`===`],[`!=`,`teng emas`,`pin != "1234"`,`!==`],[`&gt;`,`katta`,`summa &gt; balans`,`&gt;`],[`&lt;`,`kichik`,`zaryad &lt; 20`,`&lt;`],[`&gt;=`,`katta yoki teng`,`yosh &gt;= 18`,`&gt;=`],[`&lt;=`,`kichik yoki teng`,`n &lt;= 0`,`&lt;=`]]}]},
+{h:`Yonma-yon misollar`,blocks:[{k:'cmp',intro:`<p>Har misolda “Avval bashorat qiling” savoliga javob bering, keyin kiritiladigan qiymatni o'zgartirib, <b>ikkala tarmoqni</b> ham sinab ko'ring.</p>`,ids:['juft','yosh','baho','yetkazish']}]},
+{h:`Ichma-ich If va If zanjiri`,blocks:[
+{k:'p',html:`<p>Ikkitadan ko'p variant bo'lsa (5, 4, 3...), If ning False tarmog'iga yana If qo'yiladi. Bunga <b>If zanjiri</b> deyiladi. Kodda bu <code>else if</code> (JS, C#) yoki <code>elif</code> (Python) ko'rinishida yoziladi.</p>`},
+{k:'tip',t:`Oltin qoida:`,html:`zanjirda shartlarni <b>kattadan kichikka</b> (yoki eng qat'iydan eng yumshoqqa) qarab yozing. Agar avval “ball >= 56” tekshirilsa, 95 ball ham “3” bo'lib qoladi.`},
+{k:'cmp',ids:['musbat']}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['juft','yosh','musbat','dokon','kabisa','uchburchak','yetkazish','baho']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Chegara xatosi: &gt; o'rniga &gt;=`,`18 yoshli foydalanuvchi kira olmaydi.`,`Chegaradagi qiymatni (18, 86) albatta sinab ko'ring.`],[`Zanjirda noto'g'ri tartib`,`Birinchi yumshoq shart hammasini “yutib” yuboradi.`,`Eng qat'iy shart birinchi.`],[`Matnni qo'shtirnoqsiz taqqoslash`,`amal == + — xato.`,`amal == "+"`],[`Ikki tarmoqda bir xil kod`,`Shart befoyda — natija baribir bir xil.`,`Umumiy qismni If dan keyinga chiqaring.`],[`Bo'lish uchun / ishlatish`,`n / 2 == 0 faqat n = 0 da true.`,`Juftlik: n % 2 == 0.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Flowgorithm'da True tarmog'i qaysi tomonda?`,[`Chapda`,`O'ngda`,`Pastda`,`Yuqorida`],1,`True — o'ngda, False — chapda.`],
+[`18 yoshdan boshlab ruxsat. To'g'ri shart?`,[`yosh &gt; 18`,`yosh &gt;= 18`,`yosh == 18`,`yosh &lt; 18`],1,`18 ning o'zi ham kirishi kerak.`],
+[`Son juftligini tekshirish:`,[`n / 2 == 0`,`n % 2 == 0`,`n == 2`,`n % 2 == 1`],1,`Qoldiq 0 bo'lsa — juft.`],
+[`Balldan baho zanjirida birinchi qaysi shart?`,[`ball &gt;= 56`,`ball &gt;= 71`,`ball &gt;= 86`,`Farqi yo'q`],2,`Eng yuqori chegara birinchi.`],
+[`If ning False tarmog'i bo'sh bo'lishi mumkinmi?`,[`Ha`,`Yo'q`],0,`Ha: “agar ... bo'lsa — qil, aks holda hech narsa qilma”.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Jismoniy “If”`,`Sinfda: “Agar kiyimingizda ko'k rang bo'lsa — o'ngga, aks holda chapga o'ting”. Keyin “and” va “or” bilan murakkablashtiring.`],[`Chegara ovchilari`,`O'quvchilarga dastur bering va “uni sindiradigan” qiymat topishni so'rang (17, 18, 19). Test yozish madaniyati shu yerdan boshlanadi.`],[`Daraxt chizish`,`If zanjirini avval qog'ozda “qaror daraxti” sifatida chizdiring, keyin Flowgorithm'ga o'tkazing.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`If — savol; javob True yoki False.`,`Ko'p variant — If zanjiri (else if / elif).`,`Chegaralarni har doim sinang.`,`Juft/toq — % 2.`]}]}]},
+/* ======================= 7 ======================= */
+{n:7,g:'b',time:`55 daqiqa`,t:`Takrorlanuvchi algoritmlar va sikllar`,sub:`While, For va Do: qachon qaysi biri, sanagich, yig'uvchi, eng kattasini topish va cheksiz sikldan qochish.`,
+goals:[`While, For va Do farqini bilasiz va mosini tanlaysiz`,`siklning 3 qismini (boshlash, shart, o'zgarish) yozasiz`,`yig'indi, sanagich, eng katta kabi andozalarni qo'llaysiz`,`cheksiz siklning sababini topasiz`],
+secs:[
+{h:`Nega sikl kerak?`,blocks:[
+{k:'hook',t:`Sinfdagi 30 o'quvchiga “Tabriklaymiz!” xabarini yuborish uchun 30 ta Output yozasizmi?`,s:`Yo'q. Bitta Output va “30 marta takrorla” buyrug'i yetarli. Sikl — dasturchining eng katta “dangasaligi”.`},
+{k:'table',head:[`Sikl`,`Hayotiy o'xshatish`,`Qachon ishlatiladi`],rows:[[`<b>While</b>`,`“Toki choy issiq — kutib tur”`,`Necha marta ekani noma'lum, avval tekshiriladi`],[`<b>For</b>`,`“10 marta o'tirib-tur”`,`Necha marta ekani oldindan ma'lum`],[`<b>Do</b>`,`“Parolni to'g'ri kiritguncha so'ra”`,`Kamida bir marta bajarilishi shart`]]}]},
+{h:`Siklning 3 qismi`,blocks:[
+{k:'cards',items:[[`1. Boshlang'ich qiymat`,`t = 5, s = 0 — sikldan OLDIN.`],[`2. Shart`,`t > 0 — har aylanishda tekshiriladi.`],[`3. O'zgarish`,`t = t - 1 — shart bir kun False bo'lishi uchun.`]]},
+{k:'tip',t:`Cheksiz sikl formulasi:`,html:`3-qism (o'zgarish) yo'q yoki noto'g'ri yo'nalishda bo'lsa, shart hech qachon False bo'lmaydi. Bu saytda 900 qadamdan keyin dastur avtomatik to'xtatiladi; Flowgorithm'da Stop tugmasini bosing.`}]},
+{h:`Yonma-yon: uch xil sikl`,blocks:[{k:'cmp',intro:`<p>Sikllarda “Avto” tugmasi juda foydali: strelka qanday qilib orqaga qaytayotganini kuzating.</p>`,ids:['taymer','yigN','validat','eng']}]},
+{h:`Foydali andozalar`,blocks:[{k:'cards',items:[[`Sanagich`,`soni = soni + 1 — nechta narsa sanaladi (a'lochilar soni).`],[`Yig'uvchi`,`s = s + x — yig'indi (jami summa). Boshida s = 0.`],[`Ko'paytiruvchi`,`f = f * i — faktorial, daraja. Boshida f = 1!`],[`Eng katta`,`if x > max → max = x. Boshida max = birinchi qiymat.`]]}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['taymer','yigN','navbat','jadval','faktorial','raqam','juftlar','validat','eng','omonat','daraja','tub']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Cheksiz sikl`,`O'zgaruvchi o'zgarmaydi yoki teskari o'zgaradi (t = t + 1).`,`Har sikl uchun: “bu shart qachon False bo'ladi?”`],[`Bitta ortiq/kam aylanish`,`&lt; va &lt;= adashtirilgan, 1 dan emas 0 dan boshlangan.`,`Kichik son bilan (n = 3) qo'lda tekshiring.`],[`Yig'uvchi sikl ichida nolga tushadi`,`s = 0 sikl ichida — har safar yig'indi o'chadi.`,`Boshlang'ich qiymat — sikldan oldin.`],[`Ko'paytiruvchi 0 dan boshlanadi`,`f = 0 bo'lsa, natija doim 0.`,`Ko'paytirish uchun boshlang'ich — 1.`],[`Noto'g'ri sikl turi`,`Kiritishni tekshirishda While — birinchi marta so'ralmaydi.`,`“Kamida bir marta” — Do.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Necha marta takrorlanishi aniq bo'lsa, qaysi sikl qulay?`,[`While`,`For`,`Do`,`If`],1,`For — sanoqli sikl.`],
+[`Do va While farqi?`,[`Farqi yo'q`,`Do avval bajaradi, keyin tekshiradi`,`While avval bajaradi`,`Do faqat sonlar bilan ishlaydi`],1,`Do kamida bir marta bajariladi.`],
+[`s = 0; i = 1 dan 4 gacha s = s + i. s = ?`,[`4`,`10`,`6`,`0`],1,`1+2+3+4 = 10.`],
+[`t = 5; While t &gt; 0: t = t + 1. Nima bo'ladi?`,[`5 marta aylanadi`,`Cheksiz sikl`,`Bir marta`,`Xato beradi`],1,`t kattalashib boradi — shart doim true.`],
+[`Faktorial uchun f ning boshlang'ich qiymati?`,[`0`,`1`,`n`,`-1`],1,`0 ga ko'paytirsak hammasi 0.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Qarsak sikli`,`“For i = 1 to 5: qarsak chal”, “While men qo'lim ko'tarilgan: qarsak chal”. Farqni tanada his qilishadi.`],[`Iz-jadval bilan sikl`,`Doskada i | s ustunlari. Har aylanishni sinf birga to'ldiradi, keyin saytdagi Variable Watch bilan solishtiriladi.`],[`“Cheksiz sikl”ni ataylab yaratish`,`Xavfsiz muhitda (bu saytda) cheksiz sikl qilib ko'ring — o'quvchilar uni qo'rqinchli emas, tushunarli narsa sifatida ko'radi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`While — avval tekshir; For — sanoqli; Do — avval bajar.`,`Sikl = boshlash + shart + o'zgarish.`,`Yig'uvchi 0 dan, ko'paytiruvchi 1 dan.`,`“Shart qachon False bo'ladi?” — cheksiz sikldan himoya.`]}]}]}
+);
+LESSONS.push(
+/* ======================= 8 ======================= */
+{n:8,g:'c',time:`80 daqiqa`,t:`“Kalkulyator” loyihasi`,sub:`Qo'shishdan boshlab to'rt amal, nolga bo'lish tekshiruvi va qayta-qayta ishlaydigan kalkulyatorgacha — 4 bosqichda.`,
+goals:[`loyihani kichik bosqichlarga bo'lib qurasiz`,`If zanjiri bilan amal tanlashni yozasiz`,`xatolarni amaldan OLDIN tekshirasiz (nolga bo'lish)`,`Do sikli bilan dasturni qayta ishlatiladigan qilasiz`],
+secs:[
+{h:`Loyiha haqida`,blocks:[
+{k:'hook',t:`Telefoningizdagi kalkulyatorni siz ham yasay olasiz.`,s:`U ikki son va amalni oladi, hisoblaydi, xatolarni ushlaydi va yana so'raydi. Bugun aynan shu dasturni bosqichma-bosqich quramiz — har bosqich oldingisiga bitta yangi g'oya qo'shadi.`},
+{k:'table',head:[`Bosqich`,`Yangi g'oya`,`Natija`],rows:[[`1`,`Input / Assign / Output`,`Ikki sonni qo'shadi`],[`2`,`If zanjiri`,`To'rt amal`],[`3`,`Shartlarni birlashtirish (and), Boolean bayroq`,`Nolga bo'lish va noto'g'ri amal ushlanadi`],[`4`,`Do sikli`,`“Yana hisoblaysizmi?”`]]},
+{k:'tip',v:'brain',t:`Nega bosqichma-bosqich?`,html:`miya bir vaqtda 4–5 ta yangi narsani ushlab tura oladi. Har bosqichda bitta yangi g'oya — charchoq kam, muvaffaqiyat hissi ko'p.`}]},
+{h:`1-bosqich: qo'shish`,blocks:[{k:'cmp',ids:['k1']}]},
+{h:`2-bosqich: to'rt amal`,blocks:[{k:'p',html:`<p>Foydalanuvchi amalni ham kiritadi (<code>String amal</code>). Har If faqat bitta savol beradi: “amal plyusmi?”. Yo'q bo'lsa — keyingi If. Hech biri bo'lmasa — bo'lish.</p>`},{k:'cmp',ids:['k2']}]},
+{h:`3-bosqich: xatolarni ushlash`,blocks:[{k:'p',html:`<p>Ikki yangi narsa: <code>amal == "/" and b == 0</code> sharti bo'lishdan <b>oldin</b> tekshiriladi, va <code>Boolean togri</code> “bayroq” — xato bo'lsa natija chiqarilmaydi.</p>`},{k:'cmp',ids:['k3']},
+{k:'tip',t:`Bilasizmi?`,html:`JavaScript'da 10 / 0 xato bermaydi — <code>Infinity</code> qaytaradi. Flowgorithm va C# (butun sonlarda) esa xato beradi. Shuning uchun tekshiruvni har doim o'zingiz yozing.`}]},
+{h:`4-bosqich: qayta-qayta hisoblash`,blocks:[{k:'cmp',ids:['k4']},{k:'tip',t:`Diqqat:`,html:`Do sikli ichidagi <code>Input javob</code> unutilsa, shart hech qachon o'zgarmaydi — cheksiz sikl.`}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['k1','minik','k2','k4']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Integer turi`,`7 / 2 da kasr qism yo'qoladi yoki 2.5 kiritib bo'lmaydi.`,`Kalkulyatorda Real.`],[`Nolga bo'lish tekshiruvi keyin`,`Bo'lish allaqachon bajarilgan.`,`Xatolar — amaldan OLDIN.`],[`Amalni qo'shtirnoqsiz taqqoslash`,`amal == + — sintaksis xatosi.`,`amal == "+"`],[`Bayroq sikldan tashqarida tiklanadi`,`Bir xatodan keyin to'g'ri hisoblar ham chiqmaydi.`,`togri = true — sikl ichining boshida.`]]}]},
+{h:`Mustaqil topshiriqlar`,blocks:[{k:'cards',items:[[`Oson`,`^ (daraja) va % (qoldiq) amallarini qo'shing.`],[`O'rta`,`Hisoblar sonini sanang va oxirida “Siz 5 ta hisob bajardingiz” deb chiqaring.`],[`Qiyin`,`Menyu: 1 — oddiy kalkulyator, 2 — valyuta, 3 — chegirma.`]]},
+{k:'table',intro:`<p><b>Baholash mezoni (10 ball)</b></p>`,head:[`Mezon`,`Ball`],rows:[[`To'g'ri turlar va Declare`,`2`],[`Har Input oldida so'rov`,`1`],[`To'rt amal to'g'ri`,`3`],[`Nolga bo'lish va noto'g'ri amal tekshiruvi`,`2`],[`Sikl to'g'ri to'xtaydi`,`1`],[`Toza sxema, ma'noli nomlar`,`1`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Kalkulyatorda a va b qaysi tur?`,[`Integer`,`Real`,`String`,`Boolean`],1,`Kasr sonlar va kasr natijalar uchun Real.`],
+[`Nolga bo'lish tekshiruvi qayerda turadi?`,[`Bo'lishdan keyin`,`Bo'lishdan oldin`,`Dastur oxirida`,`Kerak emas`],1,`Avval tekshiruv, keyin amal.`],
+[`Do sikli qachon to'xtaydi?`,[`javob == "ha" bo'lsa`,`javob “ha” bo'lmasa`,`Hech qachon`,`3 martadan keyin`],1,`Shart true bo'lguncha qaytadi; “yo'q” — false — chiqish.`],
+[`Boolean togri nima uchun kerak?`,[`Bezak uchun`,`Xato bo'lsa natija chiqmasligi uchun`,`Tezlik uchun`,`Sikl uchun`],1,`Bayroq oxirida natijani chiqarish-chiqarmaslikni hal qiladi.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`“Sindir!” o'yini`,`Juftliklar bir-birining kalkulyatorini noto'g'ri qiymatlar bilan buzishga harakat qiladi (0, harf, “%”). Topilgan har bir xato — ball.`],[`Bosqich kartalari`,`Har o'quvchi o'z tezligida ishlaydi: 1-bosqichni bitirgan 2-bosqich kartasini oladi. Kuchlilar zerikmaydi, sekinlar shoshilmaydi.`],[`Kod sharhi`,`Tayyor sxemani proyektorda ko'rsatib, “nimani yaxshilash mumkin?” deb so'rang. Tanqid emas — yaxshilash madaniyati.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Katta loyiha = kichik bosqichlar.`,`Tanlov — If zanjiri; xato tekshiruvi — amaldan oldin.`,`Bayroq (Boolean) — “hammasi joyidami?” savoliga javob.`,`Qayta ishlatish — Do sikli.`]}]}]},
+/* ======================= 9 ======================= */
+{n:9,g:'c',time:`80 daqiqa`,t:`“Talaba baholash tizimi” loyihasi`,sub:`Ball → baho, fanlar o'rtachasi, kiritishni tekshirish va butun sinf statistikasi.`,
+goals:[`ballni bahoga aylantiruvchi If zanjirini yozasiz`,`o'rtacha qiymatni to'g'ri hisoblaysiz`,`noto'g'ri kiritishni Do sikli bilan qayta so'raysiz`,`For siklida yig'indi, eng katta va sanagichni birga ishlatasiz`],
+secs:[
+{h:`Loyiha haqida`,blocks:[
+{k:'hook',t:`Elektron kundalik har chorakda millionlab baho chiqaradi. Uning yuragi — 20 qatorlik algoritm.`,s:`Bugun shu algoritmni yozamiz: bitta talabadan boshlab, butun sinf statistikasigacha.`},
+{k:'table',head:[`Bosqich`,`Vazifa`,`Yangi g'oya`],rows:[[`1`,`Ball → baho`,`If zanjiri, chegaralar`],[`2`,`3 fan o'rtachasi → baho`,`Formula + If, String natija`],[`3`,`0–100 dan tashqarisini rad etish`,`Do + or`],[`4`,`N ta talaba statistikasi`,`For + yig'uvchi + eng katta + sanagich`]]},
+{k:'tip',t:`Eslatma:`,html:`chegaralar (86, 71, 56) — namuna. Maktabingizda boshqa bo'lsa, o'zgartiring — algoritm o'zgarmaydi.`}]},
+{h:`1-bosqich: balldan bahoga`,blocks:[{k:'cmp',ids:['t1']}]},
+{h:`2-bosqich: o'rtacha va baho`,blocks:[{k:'cmp',ids:['t2']}]},
+{h:`3-bosqich: kiritishni tekshirish`,blocks:[{k:'cmp',ids:['t3']},{k:'tip',v:'brain',t:`Foydalanuvchiga mehr:`,html:`xato xabari nima noto'g'ri ekanini VA qanday to'g'rilashni aytsin: “Xato!” emas, “0 dan 100 gacha kiriting”.`}]},
+{h:`4-bosqich: butun sinf`,blocks:[{k:'cmp',ids:['t4']}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['t1','t2','t3','t4']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Chegara ikki marta yoki umuman yo'q`,`86 ham “5”, ham “4” yoki hech biri.`,`Zanjirda kattadan kichikka, >= bilan.`],[`O'rtachada qavs yo'q`,`m + f + i / 3.`,`(m + f + i) / 3.`],[`Yig'uvchi sikl ichida 0 ga tushadi`,`Oxirida faqat oxirgi talaba bali.`,`jami = 0 — sikldan oldin.`],[`eng ning boshlang'ich qiymati noto'g'ri`,`eng = 100 bo'lsa, hech qachon yangilanmaydi.`,`eng = 0 (ball manfiy bo'lmasa) yoki birinchi talaba bali.`],[`n = 0 bo'lsa bo'lish`,`jami / n — nolga bo'lish.`,`n &gt; 0 ni tekshiring.`]]}]},
+{h:`Mustaqil topshiriqlar`,blocks:[{k:'cards',items:[[`Oson`,`“Qoniqarsiz” talabaga “Qayta topshirish kerak” xabarini qo'shing.`],[`O'rta`,`Eng past ballni ham toping.`],[`Qiyin`,`Har bir baho bo'yicha nechta talaba borligini sanang (5 lar, 4 lar...).`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Zanjirda birinchi shart qaysi?`,[`ball &gt;= 56`,`ball &gt;= 86`,`ball &lt; 56`,`Istalgan`],1,`Eng yuqori chegara birinchi.`],
+[`Kiritishni tekshirish uchun qaysi sikl qulay?`,[`For`,`While`,`Do`,`Sikl kerak emas`],2,`Kamida bir marta so'rash kerak.`],
+[`0–100 dan tashqari shart?`,[`ball &lt; 0 and ball &gt; 100`,`ball &lt; 0 or ball &gt; 100`,`ball &gt; 0 or ball &lt; 100`,`ball == 100`],1,`Bir vaqtda ham manfiy, ham 100 dan katta bo'lolmaydi — or.`],
+[`A'lochilarni sanash qaysi andoza?`,[`Yig'uvchi`,`Sanagich`,`Ko'paytiruvchi`,`Bayroq`],1,`alo = alo + 1.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`O'z jurnali`,`O'quvchilar 5 ta o'ylab topilgan ball bilan dasturni sinaydi va natijani qo'lda hisoblangani bilan solishtiradi.`],[`Rol o'yini: “Buyurtmachi”`,`Siz “maktab direktori” rolida talab qo'yasiz: “endi eng past ball ham kerak”. O'quvchilar o'zgartirishni rejalashtiradi — haqiqiy loyihadagidek.`],[`Galereya`,`Oxirida 3–4 ta turli yechim proyektorda ko'rsatiladi: bitta masalaning bir nechta to'g'ri yechimi bo'lishi mumkin.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Ball → baho: If zanjiri, kattadan kichikka.`,`O'rtacha: qavs ichida yig'indi, keyin bo'lish.`,`Kiritishni tekshirish: Do + or.`,`Bitta siklda bir nechta andoza birga ishlaydi.`]}]}]},
+/* ======================= 10 ======================= */
+{n:10,g:'c',time:`80 daqiqa`,t:`“Mini bankomat tizimi” loyihasi`,sub:`PIN kod va 3 urinish, pul yechish qoidalari, menyu va balans bilan ishlash.`,
+goals:[`urinishlar sonini cheklovchi siklni yozasiz`,`bir nechta tekshiruvni to'g'ri tartibda joylashtirasiz`,`menyuli dasturni Do + If zanjiri bilan quriladi`,`balansni to'g'ri yangilaysiz`],
+secs:[
+{h:`Loyiha haqida`,blocks:[
+{k:'hook',t:`Bankomat — xatoga yo'l qo'ymasligi kerak bo'lgan dastur.`,s:`Bir so'm ham ortiqcha berilmasin, PIN uch marta xato bo'lsa — karta bloklansin. Bugun shu mantiqni quramiz.`},
+{k:'table',head:[`Bosqich`,`Vazifa`,`Yangi g'oya`],rows:[[`1`,`PIN kod, 3 urinish`,`Do + and, urinish sanagichi`],[`2`,`Pul yechish`,`Tekshiruvlar ketma-ketligi, %`],[`3`,`Menyu`,`Do + ichma-ich If, balansni yangilash`]]},
+{k:'tip',t:`Eslatma:`,html:`PIN “1234” va balans 500 000 — o'quv uchun shartli qiymatlar. Haqiqiy bankda PIN hech qachon kodning ichida ochiq yozilmaydi.`}]},
+{h:`1-bosqich: PIN kod`,blocks:[{k:'cmp',ids:['b1']}]},
+{h:`2-bosqich: pul yechish`,blocks:[{k:'p',html:`<p>Tekshiruvlar tartibi muhim: avval summa to'g'rimi, keyin pul yetadimi, keyin kupyuralar bilan berib bo'ladimi. Faqat hammasi o'tsa — balansdan ayiriladi.</p>`},{k:'cmp',ids:['b2']}]},
+{h:`3-bosqich: menyu`,blocks:[{k:'cmp',ids:['b3']},{k:'tip',v:'brain',t:`Katta sxemadan qo'rqmang:`,html:`u 4 ta kichik bo'lakdan iborat — har bir menyu punkti alohida tarmoq. Avval bitta punktni tushuning, qolganlari o'xshash.`}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['b4','b2','b1']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`Balans tekshirilmasdan ayiriladi`,`Balans manfiy bo'lib qoladi.`,`summa &lt;= balans — ayirishdan oldin.`],[`Urinish sanagichi sikl ichida 0 ga tushadi`,`Cheksiz urinish — xavfsizlik teshigi.`,`urinish = 0 — sikldan oldin.`],[`Sikl sharti faqat PIN ni tekshiradi`,`3 urinishdan keyin ham so'rayveradi.`,`pin != "1234" and urinish &lt; 3.`],[`Menyudan chiqish yo'q`,`0 tanlansa ham menyu qaytadi.`,`Do sharti: tanlov != 0.`],[`Manfiy summa qabul qilinadi`,`“-100000 yechish” balansni oshiradi!`,`summa &gt; 0 tekshiruvi.`]]}]},
+{h:`Mustaqil topshiriqlar`,blocks:[{k:'cards',items:[[`Oson`,`Pul yechishda 1% komissiya qo'shing.`],[`O'rta`,`Kunlik limit: bir kunda 1 000 000 dan ko'p yechib bo'lmasin.`],[`Qiyin`,`1-bosqich (PIN) va 3-bosqich (menyu)ni bitta dasturga birlashtiring.`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`PIN uch marta xato bo'lsa sikl to'xtashi uchun shart?`,[`pin != "1234"`,`pin != "1234" and urinish &lt; 3`,`urinish &gt; 3`,`pin == "1234" or urinish &lt; 3`],1,`Ikkalasi ham true bo'lgandagina qayta so'raladi.`],
+[`Summa 10 000 ga karrali ekanini qanday tekshiramiz?`,[`summa / 10000 == 0`,`summa % 10000 == 0`,`summa &gt; 10000`,`summa == 10000`],1,`Qoldiq 0 — karrali.`],
+[`Menyu uchun qaysi sikl?`,[`For`,`Do`,`Sikl kerak emas`],1,`Menyu kamida bir marta ko'rsatiladi.`],
+[`Balansni qachon kamaytiramiz?`,[`Summa kiritilishi bilan`,`Barcha tekshiruvlardan o'tgandan keyin`,`Dastur oxirida`],1,`Avval tekshir, keyin o'zgartir.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`Qog'oz bankomat`,`Bir o'quvchi “bankomat” (sxemani o'qiydi), boshqasi “mijoz”. Balans doskada. Har tranzaksiya sxema bo'yicha bajariladi.`],[`Xavfsizlik auditori`,`Sinf ikkiga bo'linadi: biri dastur yozadi, ikkinchisi “xaker” bo'lib zaif joy qidiradi (manfiy summa, cheksiz urinish).`],[`Hayot bilan bog'lash`,`“Nega bankomat PIN ni 3 martadan ko'p so'ramaydi?” degan savol bilan boshlang — javobni o'quvchilar o'zi topadi.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Avval tekshir — keyin o'zgartir.`,`Urinishlar soni — sanagich + and sharti.`,`Menyu — Do + If zanjiri, chiqish — 0.`,`Manfiy va nol qiymatlarni har doim o'ylang.`]}]}]},
+/* ======================= 11 ======================= */
+{n:11,g:'c',time:`80 daqiqa`,t:`“Login va parol tekshirish tizimi” loyihasi`,sub:`and bilan kirish, ichma-ich tekshiruv, 3 urinish va bloklash, ro'yxatdan o'tishda parol qoidalari.`,
+goals:[`login va parolni and bilan tekshirasiz`,`ichma-ich If bilan aniq xabar berasiz`,`urinishlarni cheklab, Boolean bayroq ishlatasiz`,`Len() bilan parol uzunligini tekshirasiz`],
+secs:[
+{h:`Loyiha haqida`,blocks:[
+{k:'hook',t:`Har kuni necha marta parol terasiz? Telefon, Telegram, maktab platformasi...`,s:`Har safar orqada shu loyiha ishlaydi. Bugun uning soddalashtirilgan, lekin to'liq mantiqli versiyasini quramiz.`},
+{k:'table',head:[`Bosqich`,`Vazifa`,`Yangi g'oya`],rows:[[`1`,`Login va parol`,`and`],[`2`,`Aniq xabar`,`Ichma-ich If`],[`3`,`3 urinish`,`Do + Boolean bayroq`],[`4`,`Ro'yxatdan o'tish`,`Len(), !=`]]},
+{k:'tip',t:`Xavfsizlik haqida:`,html:`haqiqiy tizimlarda parol kodda ochiq yozilmaydi va maxsus shifrlangan holda saqlanadi. Ochiq saytlar “login yoki parol xato” deb umumiy javob beradi — qaysi biri xato ekanini aytmaydi, chunki bu buzg'unchilarga yordam beradi.`}]},
+{h:`1-bosqich: and bilan tekshirish`,blocks:[{k:'cmp',ids:['l1']}]},
+{h:`2-bosqich: ichma-ich If`,blocks:[{k:'cmp',ids:['l2']}]},
+{h:`3-bosqich: 3 urinish`,blocks:[{k:'cmp',ids:['l3']}]},
+{h:`4-bosqich: ro'yxatdan o'tish`,blocks:[{k:'cmp',ids:['l4']}]},
+{h:`Mashq`,blocks:[{k:'dnd',ids:['l1','l2','l4','l3']}]},
+{h:`Ko'p uchraydigan xatolar`,blocks:[{k:'mist',items:[[`and o'rniga or`,`Faqat loginni bilgan odam ham kira oladi!`,`Ikkala shart ham — and.`],[`Katta-kichik harfni hisobga olmaslik`,`“Qwerty2026” ≠ “qwerty2026”.`,`Foydalanuvchiga ogohlantiring yoki loginni kichik harfga keltiring.`],[`Parolni ekranga chiqarish`,`“Siz kiritgan parol: ...” — ekranni boshqalar ham ko'radi.`,`Parolni hech qachon chiqarmang.`],[`Urinishlar cheksiz`,`Parolni tanlab topish (brute force) mumkin bo'ladi.`,`Sanagich + bloklash.`],[`Len() ni unutish`,`1 belgili parol ham qabul qilinadi.`,`Len(parol) &gt;= 8.`]]}]},
+{h:`Mustaqil topshiriqlar`,blocks:[{k:'cards',items:[[`Oson`,`Ro'yxatdan o'tishda login bo'sh bo'lmasin: Len(login) &gt; 0.`],[`O'rta`,`Parol login bilan bir xil bo'lmasin.`],[`Qiyin`,`Ro'yxatdan o'tgan login/parol bilan darhol kirish (4 + 3-bosqichni birlashtiring).`]]}]},
+{h:`O'zingizni tekshiring`,blocks:[{k:'quiz',items:[
+[`Login VA parol to'g'ri bo'lsa kirish — qaysi amal?`,[`or`,`and`,`not`],1,`Ikkala shart ham kerak.`],
+[`Matn uzunligi qaysi funksiya bilan topiladi?`,[`Int()`,`Len()`,`Sqrt()`,`Abs()`],1,`Len — length, uzunlik.`],
+[`Nega ochiq saytlar “login yoki parol xato” deydi?`,[`Dasturchilar dangasa`,`Buzg'unchiga qaysi login mavjudligini bildirmaslik uchun`,`Xato tufayli`,`Tezroq ishlashi uchun`],1,`Bu xavfsizlik qoidasi.`],
+[`kirdi == false and urinish &lt; 3 — sikl qachon tugaydi?`,[`Kirganda yoki 3 urinishdan keyin`,`Faqat kirganda`,`Hech qachon`,`Birinchi urinishda`],0,`Bittasi false bo'lsa — and false — chiqish.`]]}]},
+{h:`O'qituvchi uchun metodlar`,blocks:[{k:'teach',items:[[`“Qo'riqchi” o'yini`,`Eshik oldida “qo'riqchi” o'quvchi faqat to'g'ri parol aytgan va ro'yxatda bor o'quvchini kiritadi. 3 marta xato — “bloklandi”.`],[`Raqamli gigiyena`,`Kuchli parol qoidalarini birga ishlab chiqing — dars xavfsizlik bo'yicha hayotiy ko'nikma bilan tugaydi.`],[`Yakuniy ko'rgazma`,`4 ta loyihadan birini tanlab, o'quvchilar sinfga 2 daqiqada taqdimot qiladi: muammo, sxema, sinov.`]]}]},
+{h:`Esda tuting`,blocks:[{k:'remember',items:[`Kirish = login and parol.`,`Ichma-ich If — aniq xabar; ochiq saytlarda — umumiy xabar.`,`Urinishlarni cheklang, Boolean bayroqdan foydalaning.`,`Len() bilan parol qoidalari.`]}]}]}
+);
+for(const L of LESSONS)for(const s of L.secs)for(const b of s.blocks)if(b.k==='dnd')b.ids.forEach(id=>{if(PROG[id])PROG[id].dnd=true});
+</script><script>
+{
+/* ================= Yordamchilar ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ty=k=>k.split('|')[0],tx=k=>k.slice(k.indexOf('|')+1);
+const store={get(k,d){try{const v=localStorage.getItem('fgk-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fgk-'+k,JSON.stringify(v))}catch(e){}}};
+let LANG=store.get('lang','js');
+const LNAME={js:'JavaScript',py:'Python',cs:'C#'};
+
+/* ================= Ifodalarni tarjima qilish ================= */
+const seg=(s,f)=>s.split(/("[^"]*")/).map((x,i)=>i%2?x:f(x)).join('');
+function splitAmp(s){const p=[];let c='',q=false;for(const ch of s){if(ch==='"')q=!q;if(ch==='&'&&!q){p.push(c.trim());c=''}else c+=ch}p.push(c.trim());return p}
+function exL(s,l){
+  if(l==='py')return seg(s,x=>x.replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False').replace(/\^/g,'**').replace(/\bInt\(/g,'int(').replace(/\bLen\(/g,'len(').replace(/\bnot\b/g,'not'));
+  return seg(s,x=>{x=x.replace(/&/g,'+').replace(/\band\b/g,'&&').replace(/\bor\b/g,'||').replace(/\bnot /g,'!');
+    if(l==='js')return x.replace(/!=/g,'!==').replace(/([^!=<>])==(?!=)/g,'$1===').replace(/\^/g,'**').replace(/\bInt\(/g,'Math.trunc(').replace(/\bLen\((\w+)\)/g,'$1.length');
+    return x.replace(/([\w.]+) \^ ([\w.]+)/g,'Math.Pow($1, $2)').replace(/\bInt\(/g,'(int)(').replace(/\bLen\((\w+)\)/g,'$1.Length')})}
+const forP=x=>{const m=x.match(/^(\w+) = (.+?) to (.+?)(?:, qadam (\d+))?$/);return m?{v:m[1],a:m[2],b:m[3],st:+(m[4]||1)}:null};
+const TYP={Integer:['int','int.Parse('],Real:['double','double.Parse('],String:['string',''],Boolean:['bool','bool.Parse(']};
+
+/* ================= Kod generatori (har qator qaysi blokdan) ================= */
+function chains(S){const M=match(S),F=new Set(),sk=new Set();S.forEach((k,i)=>{if(ty(k)==='F'&&ty(S[i+1]||'')==='if'){const j=M[i+1].E;if(j!=null&&ty(S[j+1]||'')==='ei'&&M[j+1].o===M[i].o){F.add(i);sk.add(i+1);sk.add(j+1)}}});return{F,sk}}
+function gen(S,l){const vars={},out=[],CH=chains(S);let d=l==='cs'?2:0;const L=(s,i)=>out.push({s:'    '.repeat(Math.max(d,0))+s,i});
+  S.forEach((k,i)=>{const t=ty(k),x=tx(k);if(CH.sk.has(i))return;
+    if(t==='F'&&CH.F.has(i)){const c=tx(S[i+1]);d--;L(l==='py'?`elif ${exL(c,l)}:`:`} else if (${exL(c,l)}) {`,i+1);d++;return}
+    if(t==='dec'){const tp=x.split(' ')[0],names=x.slice(tp.length+1);names.split(',').forEach(n=>vars[n.trim()]=tp);
+      if(l==='js')L(`let ${names};`,i);else if(l==='cs'){const dv={Integer:'0',Real:'0',String:'""',Boolean:'false'}[tp];L(`${TYP[tp][0]} ${names.split(',').map(n=>n.trim()+' = '+dv).join(', ')};`,i)}else L(`# ${tp}: ${names}`,i);}
+    else if(t==='in'){const tp=vars[x];
+      if(l==='py')L(tp==='String'?`${x} = input("${x}: ")`:`${x} = ${tp==='Integer'?'int':'float'}(input("${x}: "))`,i);
+      else if(l==='js')L(tp==='String'?`${x} = prompt("${x}:");`:`${x} = Number(prompt("${x}:"));`,i);
+      else L(`Console.Write("${x}: "); ${x} = ${tp==='String'?'Console.ReadLine()':TYP[tp][1]+'Console.ReadLine())'};`,i);}
+    else if(t==='out'){if(l==='py'){const p=splitAmp(x).map(s=>exL(s,'py'));L(p.length>1?`print(${p.join(', ')}, sep="")`:`print(${p[0]})`,i)}
+      else L(`${l==='js'?'console.log':'Console.WriteLine'}(${exL(x,l)});`,i);}
+    else if(t==='asg')L(exL(x,l)+(l==='py'?'':';'),i);
+    else if(t==='step')L((l==='py'?'# ':'// ')+x,i);
+    else if(t==='if'){L(l==='py'?`if ${exL(x,l)}:`:`if (${exL(x,l)}) {`,i);d++}
+    else if(t==='F'){d--;L(l==='py'?'else:':'} else {',i);d++}
+    else if(t==='wh'){L(l==='py'?`while ${exL(x,l)}:`:`while (${exL(x,l)}) {`,i);d++}
+    else if(t==='fo'){const f=forP(x);
+      if(l==='py'){const b=f.b,en=/ - 1$/.test(b)?b.replace(/ - 1$/,''):/^\d+$/.test(b)?String(+b+1):b+' + 1';L(`for ${f.v} in range(${f.a}, ${en}${f.st===1?'':', '+f.st}):`,i)}
+      else L(`for (${f.v} = ${f.a}; ${f.v} <= ${f.b}; ${f.st===1?f.v+'++':f.v+' += '+f.st}) {`,i);d++}
+    else if(t==='do'){L(l==='py'?'while True:':'do {',i);d++}
+    else if(t==='ed'){if(l==='py'){L(`if not (${exL(x,l)}):`,i);d++;L('break',i);d-=2}else{d--;L(`} while (${exL(x,l)});`,i)}}
+    else if(t==='ei'||t==='ew'||t==='ef'){d--;if(l!=='py')L('}',i)}});
+  if(l==='cs')return [{s:'using System;'},{s:''},{s:'class Program'},{s:'{'},{s:'    static void Main()'},{s:'    {'},...out,{s:'    }'},{s:'}'}];
+  return out}
+const codeText=(S,l)=>gen(S,l).map(o=>o.s).join('\n');
+
+/* ================= Pseudokod ================= */
+const PT={Integer:'butun',Real:'haqiqiy',String:'matn',Boolean:'mantiqiy'};
+const pc=x=>seg(x,s=>s.replace(/\band\b/g,'VA').replace(/\bor\b/g,'YOKI').replace(/\bnot\b/g,'EMAS').replace(/!=/g,'≠').replace(/==/g,'=').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/\bInt\(/g,'BUTUN(').replace(/\bLen\(/g,'UZUNLIK(').replace(/\btrue\b/g,'ROST').replace(/\bfalse\b/g,'YOLG\'ON').replace(/&/g,'+'));
+function pseudo(S){const out=[],CH=chains(S);let d=0;const L=(s,i)=>out.push({s:'   '.repeat(Math.max(d,0))+s,i});const K=w=>`<span class="kw">${w}</span>`;
+  S.forEach((k,i)=>{const t=ty(k),x=tx(k);if(CH.sk.has(i))return;
+    if(t==='F'&&CH.F.has(i)){d--;L(`${K('AKS HOLDA AGAR')} ${esc(pc(tx(S[i+1])))} ${K("BO'LSA")}`,i+1);d++;return}
+    if(t==='st')L(K('BOSHLASH'),i);else if(t==='en')L(K('TUGASH'),i);
+    else if(t==='dec'){const tp=x.split(' ')[0];L(`${K("E'LON QIL")} ${esc(x.slice(tp.length+1))} : ${PT[tp]}`,i)}
+    else if(t==='in')L(`${K('KIRIT')} ${esc(x)}`,i);
+    else if(t==='out')L(`${K('CHIQAR')} ${esc(splitAmp(x).map(pc).join(', '))}`,i);
+    else if(t==='asg'){const p=x.indexOf('=');L(`${esc(x.slice(0,p).trim())} ← ${esc(pc(x.slice(p+1).trim()))}`,i)}
+    else if(t==='step')L(esc(x),i);
+    else if(t==='if'){L(`${K('AGAR')} ${esc(pc(x))} ${K("BO'LSA")}`,i);d++}
+    else if(t==='F'){d--;L(K('AKS HOLDA'),i);d++}
+    else if(t==='ei'){d--;L(K('AGAR TUGADI'),i)}
+    else if(t==='wh'){L(`${K('TOKI')} ${esc(pc(x))} ${K('TAKRORLA')}`,i);d++}
+    else if(t==='fo'){const f=forP(x);L(f?`${esc(f.v)} ← ${esc(f.a)} ${K('DAN')} ${esc(f.b)} ${K('GACHA')}${f.st>1?' '+K('QADAM')+' '+f.st:''} ${K('TAKRORLA')}`:`${K('TAKRORLA')} ${esc(x)}`,i);d++}
+    else if(t==='ew'||t==='ef'){d--;L(K('TAKRORLASH TUGADI'),i)}
+    else if(t==='do'){L(K('TAKRORLA'),i);d++}
+    else if(t==='ed'){d--;L(`${K('TOKI')} ${esc(pc(x))} ${K("BO'LSA, QAYTA")}`,i)}});
+  return out}
+
+/* ================= Bajaruvchi (trace) ================= */
+function match(S){const m={},st=[];S.forEach((k,i)=>{const t=ty(k);m[i]=m[i]||{};
+  if(['if','wh','fo','do'].includes(t))st.push(i);
+  else if(t==='T'||t==='F'){const o=st[st.length-1];m[o][t]=i;m[i].o=o}
+  else if(['ei','ew','ef','ed'].includes(t)){const o=st.pop();m[o].E=i;m[i].o=o}});return m}
+const fmtV=v=>typeof v==='number'?(Number.isInteger(v)?String(v):String(+v.toFixed(6))):String(v);
+function run(S,inputs){const M=match(S),V={},T={},tr=[],out=[],back={};let pc_=0,k=0,n=0,err=null;
+  const ev=x=>{const js=exL(x,'js');try{return Function('V','with(V){return ('+js+')}')(V)}catch(e){throw new Error(`“${x}” ifodasini hisoblab bo'lmadi`)}};
+  const snap=msg=>tr.push({i:pc_,V:{...V},T:{...T},out:out.slice(),msg});
+  try{while(pc_<S.length){if(++n>900){err='Juda ko\'p qadam — ehtimol cheksiz sikl!';break}
+    const t=ty(S[pc_]),x=tx(S[pc_]);
+    switch(t){
+    case 'st':snap('Dastur boshlandi');pc_++;break;
+    case 'en':snap('Dastur tugadi');pc_++;break;
+    case 'step':snap(x);pc_++;break;
+    case 'dec':{const tp=x.split(' ')[0];x.slice(tp.length+1).split(',').forEach(v=>{v=v.trim();T[v]=tp;V[v]=tp==='String'?'':tp==='Boolean'?false:0});snap('O\'zgaruvchilar yaratildi');pc_++;break}
+    case 'in':{const raw=(inputs[k++]??'').trim(),tp=T[x];let v=raw;if(tp==='Integer'||tp==='Real'){v=Number(raw);if(isNaN(v)||raw==='')v=0;if(tp==='Integer')v=Math.trunc(v)}else if(tp==='Boolean')v=raw==='true';V[x]=v;out.push({k:'i',s:raw});snap(`Foydalanuvchi ${x} ga “${raw}” kiritdi`);pc_++;break}
+    case 'out':{const v=ev(x);out.push({k:'o',s:fmtV(v)});snap('Ekranga chiqarildi');pc_++;break}
+    case 'asg':{const p=x.indexOf('='),l=x.slice(0,p).trim();let v=ev(x.slice(p+1));if(T[l]==='Integer'&&typeof v==='number')v=Math.trunc(v);V[l]=v;snap(`${l} ga ${fmtV(v)} yozildi`);pc_++;break}
+    case 'if':{const c=!!ev(x);snap(`Shart ${c?'<b>True</b> → True tarmog\'i':'<b>False</b> → False tarmog\'i'}`);pc_=c?M[pc_].T+1:(M[pc_].F!=null?M[pc_].F+1:M[pc_].E+1);break}
+    case 'F':pc_=M[M[pc_].o].E+1;break;
+    case 'wh':{const c=!!ev(x);snap(c?'Shart <b>True</b> → sikl ichiga kiramiz':'Shart <b>False</b> → sikldan chiqamiz');pc_=c?pc_+1:M[pc_].E+1;break}
+    case 'ew':pc_=M[pc_].o;break;
+    case 'fo':{const f=forP(x);if(back[pc_])V[f.v]+=f.st;else V[f.v]=ev(f.a);back[pc_]=false;const c=V[f.v]<=ev(f.b);snap(c?`${f.v} = ${V[f.v]} → sikl ichiga`:`${f.v} = ${V[f.v]} chegaradan oshdi → sikl tugadi`);pc_=c?pc_+1:M[pc_].E+1;break}
+    case 'ef':{const o=M[pc_].o;back[o]=true;pc_=o;break}
+    case 'ed':{const c=!!ev(x);snap(c?'Shart <b>True</b> → yana takrorlaymiz':'Shart <b>False</b> → sikldan chiqamiz');pc_=c?M[pc_].o+1:pc_+1;break}
+    default:pc_++}}}catch(e){err=e.message}
+  return {tr,err}}
+
+/* ================= Blok-sxema chizuvchi ================= */
+function tree(S){let p=0;function seq(stop){const out=[];while(p<S.length){const t=ty(S[p]);if(stop.includes(t))return out;
+  if(t==='if'){const n={k:'if',x:tx(S[p]),i:p};p++;if(ty(S[p]||'')==='T')p++;n.T=seq(['F','ei']);if(ty(S[p]||'')==='F'){p++;n.F=seq(['ei'])}else n.F=[];p++;out.push(n)}
+  else if(t==='wh'||t==='fo'){const n={k:t,x:tx(S[p]),i:p};p++;n.body=seq([t==='wh'?'ew':'ef']);p++;out.push(n)}
+  else if(t==='do'){const n={k:'do',i:p};p++;n.body=seq(['ed']);n.x=tx(S[p]||'|');n.ci=p;p++;out.push(n)}
+  else{out.push({k:'s',t,x:tx(S[p]),i:p});p++}}return out}return seq([])}
+const CW=7.5,tw=s=>Math.max(...String(s).split('\n').map(l=>l.length))*CW;
+const ln=(pts,arrow)=>`<polyline class="ed" points="${pts}"${arrow?' marker-end="url(#ah)"':''}/>`;
+const tl=(s,x,y,a)=>`<text class="tl" x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}>${s}</text>`;
+function txt(x,y,s){const L=String(s).split('\n');return L.map((l,j)=>`<text x="${x}" y="${y+(j-(L.length-1)/2)*15+4.5}" text-anchor="middle">${esc(l)}</text>`).join('')}
+function shape(t,x,y,w,h,s,id){let p;
+  if(t==='term')p=`<rect class="sh term" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/>`;
+  else if(t==='in'||t==='out'){const k=11;p=`<polygon class="sh ${t}" points="${x-w/2+k},${y-h/2} ${x+w/2+k},${y-h/2} ${x+w/2-k},${y+h/2} ${x-w/2-k},${y+h/2}"/>`}
+  else if(t==='if')p=`<polygon class="sh if" points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}"/>`;
+  else if(t==='lp'){const k=15;p=`<polygon class="sh lp" points="${x-w/2+k},${y-h/2} ${x+w/2-k},${y-h/2} ${x+w/2},${y} ${x+w/2-k},${y+h/2} ${x-w/2+k},${y+h/2} ${x-w/2},${y}"/>`}
+  else if(t==='dec'){const k=8;p=`<rect class="sh dec" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/><line class="ed" x1="${x-w/2}" y1="${y-h/2+k}" x2="${x+w/2}" y2="${y-h/2+k}"/><line class="ed" x1="${x-w/2+k}" y1="${y-h/2}" x2="${x-w/2+k}" y2="${y+h/2}"/>`;y+=4;x+=3}
+  else p=`<rect class="sh ${t}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`;
+  return `<g class="nd"${id?` id="${id}"`:''}>${p}${txt(x,y,s)}</g>`}
+const GAP=24;
+function lay(n,u){
+  if(n.k==='if')return ifL(n,u);if(n.k==='wh'||n.k==='fo')return loopL(n,u);if(n.k==='do')return doL(n,u);
+  const s=n.t==='in'?'Input '+n.x:n.t==='st'?'Main':n.t==='en'?'End':n.x;const lines=String(s).split('\n').length;
+  const w=Math.max(n.t==='term'||n.t==='st'||n.t==='en'?90:120,tw(s)+(n.t==='in'||n.t==='out'?46:28)),h=Math.max(38,lines*15+22);
+  const t=n.t==='st'||n.t==='en'?'term':n.t;
+  return {w,h,cx:w/2,svg:shape(t,w/2,h/2,w,h,s,`${u}-${n.i}`)}}
+function seqL(list,u){if(!list.length)return {w:0,h:0,cx:0,svg:'',empty:true};
+  const P=list.map(n=>lay(n,u)),cx=Math.max(...P.map(p=>p.cx)),rt=Math.max(...P.map(p=>p.w-p.cx));let y=0,svg='';
+  P.forEach((p,j)=>{if(j){svg+=ln(`${cx},${y} ${cx},${y+GAP}`,1);y+=GAP}svg+=`<g transform="translate(${cx-p.cx},${y})">${p.svg}</g>`;y+=p.h});
+  return {w:cx+rt,h:y,cx,svg}}
+function ifL(n,u){const DW=Math.max(130,tw(n.x)+64),DH=54,R=seqL(n.T,u),L=seqL(n.F,u);
+  const oL=Math.max(L.empty?0:L.w-L.cx+16,DW/2+22),oR=Math.max(R.empty?0:R.cx+16,DW/2+22);
+  const lE=oL+(L.empty?0:L.cx),rE=oR+(R.empty?0:R.w-R.cx),X=lE+2,xl=X-oL,xr=X+oR,yb=DH/2+30,bh=Math.max(L.h,R.h),ym=yb+bh+20;
+  let s=shape('if',X,DH/2,DW,DH,n.x,`${u}-${n.i}`);
+  s+=tl('False',X-DW/2-4,DH/2-6,'end')+tl('True',X+DW/2+4,DH/2-6);
+  s+=L.empty?ln(`${X-DW/2},${DH/2} ${xl},${DH/2} ${xl},${ym} ${X},${ym}`):ln(`${X-DW/2},${DH/2} ${xl},${DH/2} ${xl},${yb}`,1)+`<g transform="translate(${xl-L.cx},${yb})">${L.svg}</g>`+ln(`${xl},${yb+L.h} ${xl},${ym} ${X},${ym}`);
+  s+=R.empty?ln(`${X+DW/2},${DH/2} ${xr},${DH/2} ${xr},${ym} ${X},${ym}`):ln(`${X+DW/2},${DH/2} ${xr},${DH/2} ${xr},${yb}`,1)+`<g transform="translate(${xr-R.cx},${yb})">${R.svg}</g>`+ln(`${xr},${yb+R.h} ${xr},${ym} ${X},${ym}`);
+  s+=`<circle class="sh term" cx="${X}" cy="${ym}" r="5"/>`;
+  return {w:X+rE+2,h:ym+5,cx:X,svg:s}}
+function loopL(n,u){const t=n.k==='fo'?(f=>f?`${f.v} = ${f.a} to ${f.b}${f.st>1?' step '+f.st:''}`:n.x)(forP(n.x)):n.x;
+  const HW=Math.max(130,tw(t)+50),HH=44,B=seqL(n.body,u);
+  const lN=Math.max(HW/2,B.cx)+24,rN=Math.max(HW/2,B.w-B.cx)+24,X=lN+2,xl=X-lN,xr=X+rN,yb=HH+28,ybe=yb+B.h,yl=ybe+14,ye=yl+16;
+  let s=shape('lp',X,HH/2,HW,HH,t,`${u}-${n.i}`)+ln(`${X},${HH} ${X},${yb}`,1)+tl('True',X+5,HH+16);
+  s+=`<g transform="translate(${X-B.cx},${yb})">${B.svg}</g>`+ln(`${X},${ybe} ${X},${yl} ${xl},${yl} ${xl},${HH/2} ${X-HW/2},${HH/2}`,1);
+  s+=ln(`${X+HW/2},${HH/2} ${xr},${HH/2} ${xr},${ye} ${X},${ye}`)+tl('False',X+HW/2+4,HH/2-6);
+  return {w:xr+2,h:ye,cx:X,svg:s}}
+function doL(n,u){const HW=Math.max(130,tw(n.x)+50),HH=44,B=seqL(n.body,u);
+  const lN=Math.max(HW/2,B.cx)+24,rN=Math.max(HW/2,B.w-B.cx)+8,X=lN+2,xl=X-lN,y0=18,yh=y0+B.h+26;
+  let s=ln(`${X},0 ${X},${y0}`,1)+`<g transform="translate(${X-B.cx},${y0})">${B.svg}</g>`+ln(`${X},${y0+B.h} ${X},${yh}`,1);
+  s+=shape('lp',X,yh+HH/2,HW,HH,n.x,`${u}-${n.ci}`)+ln(`${X-HW/2},${yh+HH/2} ${xl},${yh+HH/2} ${xl},7 ${X-3},7`,1)+tl('True',X-HW/2-4,yh+HH/2-6,'end');
+  s+=ln(`${X},${yh+HH} ${X},${yh+HH+20}`)+tl('False',X+5,yh+HH+15);
+  return {w:X+rN+2,h:yh+HH+20,cx:X,svg:s}}
+let UID=0;
+function chart(S){const u='f'+(++UID),L=seqL(tree(S),u),W=Math.ceil(L.w+24),H=Math.ceil(L.h+24);
+  return {u,svg:`<svg class="fcs" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Blok-sxema"><g transform="translate(12,12)">${L.svg}</g></svg>`}}
+
+/* ================= Uch ko'zgu: sxema | pseudokod | kod ================= */
+const CMPS=[];
+function cmpHTML(id){const p=PROG[id];if(!p)return '';const c=chart(p.s);const ix=CMPS.length;CMPS.push({id,u:c.u,pos:-1,tr:null,timer:null});
+  const ps=pseudo(p.s).map(o=>`<div data-i="${o.i}">${o.s||' '}</div>`).join('');
+  return `<div class="cmp" data-c="${ix}">
+<h4>${esc(p.t)}</h4>${p.h?`<p class="life"><b>Hayotda:</b> ${p.h}</p>`:''}
+${p.q?`<div class="predict"><b>Avval bashorat qiling:</b> ${p.q}</div>`:''}
+<div class="seg" role="tablist"><button role="tab" aria-selected="true" data-v="fc">Sxema</button><button role="tab" aria-selected="false" data-v="ps">Pseudokod</button><button role="tab" aria-selected="false" data-v="cd">Kod</button></div>
+<div class="cols"><div class="pane show" data-v="fc"><p class="ph">Flowgorithm blok-sxemasi</p><div class="fcbox">${c.svg}</div></div>
+<div class="pane" data-v="ps"><p class="ph">Pseudokod (odam tilida)</p><div class="ps">${ps}</div></div>
+<div class="pane cd" data-v="cd"><div class="cdtabs">${['js','py','cs'].map(l=>`<button data-lang="${l}" aria-pressed="${l===LANG}">${LNAME[l]}</button>`).join('')}<button class="copyc" style="margin-left:auto">Nusxa</button></div><pre></pre></div></div>
+<div class="runbar">${p.s.some(k=>ty(k)==='in')?`<div class="inp"><label for="in${ix}">Kiritiladigan qiymatlar (vergul bilan):</label><input id="in${ix}" value="${esc(p.inp||'')}"></div>`:''}
+<div class="btns" style="margin:0"><button class="btn" data-a="step">Keyingi qadam ▸</button><button class="btn alt" data-a="all">Oxirigacha</button><button class="btn alt" data-a="auto">Avto</button><button class="btn alt" data-a="reset">Boshidan</button></div>
+<div class="stat" aria-live="polite">“Keyingi qadam”ni bosing — kompyuter dasturni qanday bajarishini qadamma-qadam ko'rasiz.</div>
+<div class="io"><div class="con"><div class="h">Konsol</div></div><div class="vars"><b style="font-size:13px;color:var(--mut)">O'zgaruvchilar (Variable Watch)</b><div class="vt">—</div></div></div></div></div>`}
+function fillCode(el){const C=CMPS[+el.dataset.c];const lines=gen(PROG[C.id].s,LANG);el.querySelector('.cd pre').innerHTML=lines.map(o=>`<div${o.i!=null?` data-i="${o.i}"`:''}>${esc(o.s)||' '}</div>`).join('');
+  el.querySelectorAll('.cdtabs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));if(C.pos>=0)paint(el)}
+function paint(el){const C=CMPS[+el.dataset.c],st=C.tr.tr[C.pos];el.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));
+  if(!st)return;
+  for(let j=0;j<=C.pos;j++){const g=document.getElementById(`${C.u}-${C.tr.tr[j].i}`);if(g)g.classList.add('on')}
+  const g=document.getElementById(`${C.u}-${st.i}`);if(g){g.classList.add('now');centerFc(el.querySelector('.fcbox'),g)}
+  el.querySelectorAll(`.ps [data-i="${st.i}"], .cd pre [data-i="${st.i}"]`).forEach(e=>e.classList.add('now'));
+  const con=el.querySelector('.con');con.innerHTML='<div class="h">Konsol</div>'+st.out.map(o=>`<div class="${o.k}">${o.k==='i'?'→ ':''}${esc(o.s)}</div>`).join('')+(C.pos===C.tr.tr.length-1&&C.tr.err?`<div class="e">${esc(C.tr.err)}</div>`:'');
+  const ks=Object.keys(st.V);el.querySelector('.vt').innerHTML=ks.length?`<table><tbody>${ks.map(k=>`<tr><td class="mono">${esc(k)}</td><td style="color:var(--mut);font-size:13px">${st.T[k]}</td><td class="mono"><b>${esc(st.T[k]==='String'?'"'+st.V[k]+'"':fmtV(st.V[k]))}</b></td></tr>`).join('')}</tbody></table>`:'—';
+  el.querySelector('.stat').innerHTML=`<span class="mono" style="color:var(--mut)">${C.pos+1}/${C.tr.tr.length}</span> · ${st.msg||''}`+(C.pos===C.tr.tr.length-1?' · <b>Tugadi</b>':'')}
+function centerFc(bx,g){if(!bx||!g||!bx.offsetParent)return;const r=g.getBoundingClientRect(),rb=bx.getBoundingClientRect();if(r.left<rb.left+10||r.right>rb.right-10)bx.scrollLeft+=r.left+r.width/2-(rb.left+rb.width/2);if(r.top<rb.top||r.bottom>rb.bottom)bx.scrollTop+=r.top-rb.top-60}
+function centerStart(el){const C=CMPS[+el.dataset.c];const st=C.tr&&C.pos>=0?C.tr.tr[C.pos].i:0;centerFc(el.querySelector('.fcbox'),document.getElementById(`${C.u}-${st}`))}
+function prep(el){const C=CMPS[+el.dataset.c];if(C.tr)return C;const iv=el.querySelector('.inp input');C.tr=run(PROG[C.id].s,iv?iv.value.split(','):[]);C.pos=-1;return C}
+function resetC(el){const C=CMPS[+el.dataset.c];clearInterval(C.timer);C.timer=null;C.tr=null;C.pos=-1;el.querySelectorAll('.on,.now').forEach(e=>e.classList.remove('on','now'));el.querySelector('.con').innerHTML='<div class="h">Konsol</div>';el.querySelector('.vt').textContent='—';el.querySelector('.stat').textContent='Boshidan. “Keyingi qadam”ni bosing.';const a=el.querySelector('[data-a=auto]');if(a)a.textContent='Avto'}
+function stepC(el){const C=prep(el);if(C.pos<C.tr.tr.length-1){C.pos++;paint(el)}else{clearInterval(C.timer);C.timer=null;el.querySelector('[data-a=auto]').textContent='Avto'}}
+document.addEventListener('click',e=>{const el=e.target.closest('.cmp');if(!el)return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x===b));el.querySelectorAll('.pane').forEach(p=>p.classList.toggle('show',p.dataset.v===b.dataset.v));if(b.dataset.v==='fc')centerStart(el);return}
+  if(b.dataset.lang){setLang(b.dataset.lang);return}
+  if(b.classList.contains('copyc')){const C=CMPS[+el.dataset.c];navigator.clipboard.writeText(codeText(PROG[C.id].s,LANG)).then(()=>{b.textContent='Olindi'},()=>{b.textContent='Belgilang'});setTimeout(()=>b.textContent='Nusxa',1500);return}
+  const a=b.dataset.a;if(!a)return;const C=CMPS[+el.dataset.c];
+  if(a==='step')stepC(el);else if(a==='reset')resetC(el);
+  else if(a==='all'){prep(el);C.pos=C.tr.tr.length-1;paint(el)}
+  else if(a==='auto'){if(C.timer){clearInterval(C.timer);C.timer=null;b.textContent='Avto'}else{prep(el);if(C.pos>=C.tr.tr.length-1){resetC(el);prep(el)}b.textContent='To\'xtat';C.timer=setInterval(()=>stepC(el),650)}}});
+document.addEventListener('input',e=>{const el=e.target.closest('.cmp');if(el&&e.target.matches('.inp input'))resetC(el)});
+function setLang(l){LANG=l;store.set('lang',l);document.querySelectorAll('.lang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));document.querySelectorAll('.cmp').forEach(fillCode);if(DND.cur!=null)dndCode()}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+
+/* ================= Sudrab qo'yish (Parsons) ================= */
+const LB={st:'Boshlanish',en:'Tugash',dec:'Declare',in:'Input',out:'Output',asg:'Assign',step:'Qadam',if:'If',T:'True →',F:'False →',ei:'End If',wh:'While',ew:'End While',fo:'For',ef:'End For',do:'Do',ed:'Loop while'};
+const IC={st:'term',en:'term',dec:'dec',in:'in',out:'out',asg:'asg',step:'step',if:'if',T:'br',F:'br',ei:'br',wh:'lp',ew:'lp',fo:'lp',ef:'lp',do:'lp',ed:'lp'};
+const NAME={st:'Main (boshlanish)',en:'End (tugash)',dec:'Declare',in:'Input',out:'Output',asg:'Assign',step:'Qadam',if:'If',T:'True tarmog\'i',F:'False tarmog\'i',ei:'End If',wh:'While',ew:'End While',fo:'For',ef:'End For',do:'Do',ed:'Do sharti'};
+const DND={cur:null,ids:[],root:null};
+function mkBlk(k){const b=document.createElement('div');b.className='blk';b.tabIndex=0;b.dataset.k=k;b.setAttribute('role','button');
+  b.innerHTML=`<span class="ic" aria-hidden="true"><i class="${IC[ty(k)]}"></i></span><span class="k"></span><span class="x"></span>`;b.querySelector('.k').textContent=LB[ty(k)];b.querySelector('.x').textContent=tx(k);b.setAttribute('aria-label',LB[ty(k)]+' '+tx(k));return b}
+function indent(){const R=DND.root;let d=0;R.querySelectorAll('.pool .blk').forEach(b=>b.style.marginLeft='0');
+  R.querySelectorAll('.prog .blk').forEach(b=>{const t=ty(b.dataset.k);let r=d;if(t==='T'||t==='F')r=Math.max(d-1,0);else if(['ei','ew','ef','ed'].includes(t)){d=Math.max(d-1,0);r=d}b.style.marginLeft=Math.min(r*18,72)+'px';if(['if','wh','fo','do'].includes(t))d++})}
+function dndHTML(ids){return `<div class="dndw"><div class="nums"></div><div class="task"><h4 class="dt"></h4><p class="dm" style="color:var(--mut);font-size:14px"></p><p class="dh"></p></div>
+<div class="dnd"><div class="dcol"><h5>Bloklar</h5><div class="dlist pool" data-empty="Barcha bloklar ishlatildi"></div></div><div class="dcol"><h5>Sizning algoritmingiz</h5><div class="dlist prog" data-empty="Bloklarni shu yerga sudrang yoki bosing"></div></div></div>
+<p class="fb" aria-live="polite"></p><div class="btns"><button class="btn" data-d="chk">Tekshirish</button><button class="btn alt" data-d="hint">Maslahat</button><button class="btn alt" data-d="sol">Yechim</button><button class="btn alt" data-d="rst">Qaytadan</button><button class="btn alt" data-d="nxt">Keyingi →</button></div>
+<div class="win" hidden><b>Flowgorithm'dagi ko'rinishi va kodi</b><div class="fcbox wfc" style="margin:8px 0"></div><pre class="wcode" style="background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;margin:0"></pre></div></div>`}
+function mountDnd(root,ids){DND.root=root;DND.ids=ids;dndLoad(ids[0])}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function dndNums(){const done=store.get('dnd',[]);DND.root.querySelector('.nums').innerHTML=DND.ids.map((id,j)=>`<button data-n="${id}" class="${done.includes(id)?'done':''} ${id===DND.cur?'cur':''}" aria-label="${j+1}-mashq">${j+1}</button>`).join('')}
+function dndLoad(id){DND.cur=id;const p=PROG[id],R=DND.root;R.querySelector('.dt').textContent=p.t;R.querySelector('.dm').textContent=`${p.s.length} ta blok`+(p.d&&p.d.length?' · diqqat: 1 ta ortiqcha (xato) blok bor':'');R.querySelector('.dh').innerHTML=p.h?'<b>Hayotda:</b> '+p.h:'';
+  const all=p.s.concat(p.d||[]);let sh;do{sh=shuffle(all)}while(sh.length>2&&sh.join()===all.join());
+  const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');pool.innerHTML='';prog.innerHTML='';sh.forEach(k=>pool.appendChild(mkBlk(k)));indent();clearMarks();R.querySelector('.win').hidden=true;dndNums()}
+function clearMarks(){const R=DND.root;R.querySelectorAll('.blk').forEach(b=>b.classList.remove('ok','bad'));const f=R.querySelector('.fb');f.textContent='';f.className='fb'}
+const lhs=k=>tx(k).split('=')[0].trim(),rhs=k=>tx(k).slice(tx(k).indexOf('=')+1);
+const has=(s,v)=>new RegExp('(^|[^\\w])'+v.replace(/[^\w]/g,'')+'($|[^\\w])').test(s);
+function swappable(a,b){const ta=ty(a),tb=ty(b);if(ta!==tb)return false;if(ta==='in'||ta==='dec')return true;if(ta==='asg'){const la=lhs(a),lb=lhs(b);return la!==lb&&!has(rhs(a),lb)&&!has(rhs(b),la)}return false}
+function canon(arr){arr=arr.slice();let ch=true;while(ch){ch=false;for(let i=0;i+1<arr.length;i++){const a=arr[i].k,b=arr[i+1].k;if(a>b&&swappable(a,b)){[arr[i],arr[i+1]]=[arr[i+1],arr[i]];ch=true}}}return arr}
+function evaluate(){const R=DND.root,st=canon([...R.querySelectorAll('.prog .blk')].map(b=>({k:b.dataset.k,b}))),so=canon(PROG[DND.cur].s.map(k=>({k})));let first=-1;
+  st.forEach((o,i)=>{const ok=so[i]&&so[i].k===o.k;o.b.classList.toggle('ok',ok);o.b.classList.toggle('bad',!ok);if(!ok&&first<0)first=i});if(first<0&&st.length<so.length)first=st.length;return{st,so,first}}
+function dndCode(){const R=DND.root;if(!R||R.querySelector('.win').hidden)return;const p=PROG[DND.cur];R.querySelector('.wcode').textContent=p.s.some(k=>ty(k)==='step')?'Bu kundalik hayot algoritmi — u kodga emas, odam bajaradigan qadamlarga mo\'ljallangan.':`// ${LNAME[LANG]}\n`+codeText(p.s,LANG)}
+function showWin(){const R=DND.root,p=PROG[DND.cur],c=chart(p.s),w=R.querySelector('.wfc');w.innerHTML=c.svg;R.querySelector('.win').hidden=false;dndCode();w.scrollLeft=0;centerFc(w,document.getElementById(c.u+'-0'))}
+document.addEventListener('click',e=>{const R=e.target.closest('.dndw');if(!R)return;const b=e.target.closest('button');if(!b)return;const f=R.querySelector('.fb');
+  if(b.dataset.n){dndLoad(b.dataset.n);return}const a=b.dataset.d;if(!a)return;const p=PROG[DND.cur];
+  if(a==='chk'){const{st,so,first}=evaluate();if(first<0){f.className='fb good';f.textContent='Barakalla! To\'g\'ri. Pastda uning Flowgorithm sxemasi va kodi — solishtiring.';const d=store.get('dnd',[]);if(!d.includes(DND.cur)){d.push(DND.cur);store.set('dnd',d)}dndNums();showWin();renderSide()}
+    else{f.className='fb badm';const extra=st.some(o=>(p.d||[]).includes(o.k))?' Algoritmda ortiqcha (xato) blok bor.':'';f.textContent=(st.length<so.length?`Yana ${so.length-st.length} ta blok kerak. `:'')+(st.length>so.length?`${st.length-so.length} ta blok ortiqcha. `:'')+'Qizil bloklarni qayta ko\'rib chiqing — xato qilish ham o\'rganishning bir qismi.'+extra}}
+  else if(a==='hint'){const{so,first}=evaluate();clearMarks();if(first<0||!so[first]){f.className='fb good';f.textContent='Hammasi joyida — “Tekshirish”ni bosing.';return}f.className='fb badm';f.textContent=`${first+1}-qatorda “${NAME[ty(so[first].k)]}” bloki turishi kerak.`}
+  else if(a==='sol'){const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');pool.innerHTML='';prog.innerHTML='';p.s.forEach(k=>prog.appendChild(mkBlk(k)));(p.d||[]).forEach(k=>pool.appendChild(mkBlk(k)));indent();clearMarks();f.className='fb';f.textContent=p.d&&p.d.length?`Ortiqcha blok “${tx(p.d[0])}” chapda qoldi — nega u xato? Muhokama qiling.`:'Yechim ko\'rsatildi. Endi “Qaytadan”ni bosib, o\'zingiz tering.';showWin()}
+  else if(a==='rst')dndLoad(DND.cur);
+  else if(a==='nxt'){const i=DND.ids.indexOf(DND.cur);dndLoad(DND.ids[(i+1)%DND.ids.length])}});
+let dr=null;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.dndw .blk');if(!b||e.button>0)return;dr={b,sx:e.clientX,sy:e.clientY,moved:false,g:null,handle:!!e.target.closest('.ic')||e.pointerType==='mouse'}});
+document.addEventListener('pointermove',e=>{if(!dr)return;
+  if(!dr.moved){if(!dr.handle||Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6)return;dr.moved=true;const r=dr.b.getBoundingClientRect();dr.g=dr.b.cloneNode(true);dr.g.classList.add('ghost');dr.g.style.width=r.width+'px';dr.g.style.marginLeft='0';dr.ox=e.clientX-r.left;dr.oy=e.clientY-r.top;document.body.appendChild(dr.g);dr.b.classList.add('lift');clearMarks()}
+  e.preventDefault();dr.g.style.left=(e.clientX-dr.ox)+'px';dr.g.style.top=(e.clientY-dr.oy)+'px';
+  if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-60)scrollBy(0,12);
+  const el=document.elementFromPoint(e.clientX,e.clientY),L=el&&el.closest('.dndw .dlist');if(!L)return;
+  const bef=[...L.children].find(c=>c!==dr.b&&c.getBoundingClientRect().top+c.offsetHeight/2>e.clientY);if(bef)L.insertBefore(dr.b,bef);else L.appendChild(dr.b);indent()},{passive:false});
+document.addEventListener('pointerup',()=>{if(!dr)return;const R=DND.root;if(dr.moved){dr.g.remove();dr.b.classList.remove('lift')}else{const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');(dr.b.parentNode===pool?prog:pool).appendChild(dr.b);clearMarks()}indent();dr=null});
+document.addEventListener('pointercancel',()=>{if(dr&&dr.g){dr.g.remove();dr.b.classList.remove('lift')}dr=null;if(DND.root)indent()});
+document.addEventListener('keydown',e=>{const b=e.target.closest('.dndw .blk');if(!b)return;const R=DND.root,pool=R.querySelector('.pool'),prog=R.querySelector('.prog');
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();(b.parentNode===pool?prog:pool).appendChild(b)}else if(e.key==='ArrowUp'&&b.previousElementSibling){e.preventDefault();b.parentNode.insertBefore(b,b.previousElementSibling)}else if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.parentNode.insertBefore(b.nextElementSibling,b)}else return;clearMarks();indent();b.focus()});
+
+/* ================= Test ================= */
+function quizHTML(items){return `<div class="quiz">${items.map((q,i)=>`<div class="q" data-r="${q[2]}"><p class="qt">${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-o="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${q[3]}</p></div>`).join('')}<p class="score" style="font-weight:600"></p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.q .opts button');if(!b)return;const q=b.closest('.q');if(q.dataset.done)return;q.dataset.done=1;const r=+q.dataset.r;
+  q.querySelectorAll('button').forEach((x,j)=>{if(j===r)x.classList.add('right')});if(+b.dataset.o!==r)b.classList.add('wrong');const ex=q.querySelector('.ex');ex.hidden=false;ex.innerHTML=(+b.dataset.o===r?'<b style="color:var(--ok)">To\'g\'ri!</b> ':'<b style="color:var(--bad)">Hali emas.</b> ')+ex.innerHTML;
+  const Q=q.closest('.quiz'),all=Q.querySelectorAll('.q'),dn=Q.querySelectorAll('.q[data-done]');if(all.length===dn.length){const ok=[...all].filter(x=>x.querySelector('button.right.wrong')==null&&[...x.querySelectorAll('button.wrong')].length===0).length;Q.querySelector('.score').textContent=`Natija: ${ok} / ${all.length}. ${ok===all.length?'Ajoyib!':ok>=all.length/2?'Yaxshi! Xato qilingan savollarni qayta o\'qing.':'Bo\'limni yana bir marta ko\'rib chiqing — bu normal holat.'}`}});
+
+/* ================= Mantiq o'yinchog'i ================= */
+function truthHTML(){return `<div class="truth" id="truth"><p style="margin:0">Hayotiy misol: <b>A</b> — “Uy vazifasi tayyor”, <b>B</b> — “Ota-ona ruxsat berdi”. Tugmalarni bosib, natijani kuzating.</p>
+<div class="tg"><button data-t="A" aria-pressed="false">A: Uy vazifasi tayyor</button><button data-t="B" aria-pressed="false">B: Ruxsat berildi</button></div><div class="tres"></div></div>`}
+function truthPaint(){const T=$('#truth');if(!T)return;const A=T.querySelector('[data-t=A]').getAttribute('aria-pressed')==='true',B=T.querySelector('[data-t=B]').getAttribute('aria-pressed')==='true';const v=x=>`<b style="color:${x?'var(--ok)':'var(--bad)'}">${x}</b>`;
+  T.querySelector('.tres').innerHTML=`<div>A and B${v(A&&B)}O'ynash mumkin (ikkalasi ham kerak)</div><div>A or B${v(A||B)}Kamida bittasi yetarli</div><div>not A${v(!A)}Uy vazifasi tayyor EMAS</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#truth [data-t]');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');truthPaint()});
+
+/* ================= Interfeys sxemasi ================= */
+function uiHTML(){const box=(x,y,w,h,f,t,n)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="var(--stroke)" stroke-width="1.5"/><circle cx="${x+16}" cy="${y+16}" r="11" fill="var(--acc)"/><text x="${x+16}" y="${y+20.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Inter">${n}</text><text x="${x+34}" y="${y+21}" font-size="13" font-family="Inter" font-weight="600" fill="var(--ink)">${t}</text>`;
+  return `<div class="ui"><svg viewBox="0 0 640 400" role="img" aria-label="Flowgorithm oynasining soddalashtirilgan sxemasi">
+<rect x="1" y="1" width="638" height="398" rx="10" fill="var(--paper)" stroke="var(--stroke)"/>
+${box(10,10,620,34,'var(--bg)','Menyu: File, Edit, Program, Tools, Help',1)}
+${box(10,52,620,40,'var(--bg)','Asboblar: Run ▶, Pause, Step, Stop, tezlik',2)}
+${box(10,100,380,290,'var(--paper)','Blok-sxema maydoni',3)}
+<rect x="165" y="150" width="70" height="28" rx="14" fill="var(--term)" stroke="var(--stroke)"/><text x="200" y="168" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="var(--ink)">Main</text>
+<line x1="200" y1="178" x2="200" y2="215" stroke="var(--acc)" stroke-width="3"/><text x="210" y="200" font-size="11" font-family="Inter" fill="var(--acc)">shu chiziqqa 2 marta bosing</text>
+<rect x="165" y="215" width="70" height="28" rx="14" fill="var(--term)" stroke="var(--stroke)"/><text x="200" y="233" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="var(--ink)">End</text>
+${box(400,100,230,140,'var(--code)','',4)}<text x="434" y="121" font-size="13" font-family="Inter" font-weight="600" fill="#f3ecdc">Konsol oynasi</text><text x="416" y="150" font-size="12" font-family="JetBrains Mono" fill="#9fe09f">Salom, Anvar!</text>
+${box(400,250,230,140,'var(--bg)','Variable Watch',5)}<text x="416" y="300" font-size="12" font-family="JetBrains Mono" fill="var(--ink)">ism  "Anvar"</text>
+</svg></div>`}
+
+/* ================= Sahifalar ================= */
+const BLK={
+  hook:b=>`<p class="hook">${b.t}${b.s?`<small>${b.s}</small>`:''}</p>`,
+  p:b=>`${b.html}`,
+  ana:b=>`<div class="ana"><span class="lbl">HAYOTIY O'XSHATISH</span>${b.html}</div>`,
+  cards:b=>`${b.intro||''}<div class="cards">${b.items.map(c=>`<div class="card"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`,
+  table:b=>`${b.intro||''}<div class="${b.scroll?'scroll':''}"><table class="${b.scroll?'':'stack'}"><thead><tr>${b.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+  cmp:b=>`${b.intro||''}${b.ids.map(cmpHTML).join('')}`,
+  dnd:b=>`${b.intro||'<p>Bloklarni chapdagi rangli belgidan ushlab sudrang yoki shunchaki bosing. Algoritm <b>Main</b> bilan boshlanib, <b>End</b> bilan tugashi kerak. Ba\'zi mashqlarda bitta xato blok yashiringan.</p>'}${dndHTML(b.ids)}`,
+  mist:b=>`${b.intro||''}<div class="mist">${b.items.map(m=>`<div class="mi"><span class="x">✗ ${m[0]}</span><span class="w">Nega bo'ladi: ${m[1]}</span><span class="y">✓ ${m[2]}</span></div>`).join('')}</div>`,
+  quiz:b=>quizHTML(b.items),
+  teach:b=>`<div class="cards">${b.items.map(c=>`<div class="card" style="border-left:5px solid var(--ok)"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`,
+  tip:b=>`<div class="tip ${b.v||''}"><b>${b.t}</b> ${b.html}</div>`,
+  remember:b=>`<div class="remember"><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
+  truth:()=>truthHTML(),ui:()=>uiHTML(),
+  shapes:()=>{const R=[['st','Main / End','Dastur boshi va oxiri. Har yangi faylda avtomatik bor.','—'],['dec','Declare','O\'zgaruvchi yaratadi. Ichidan gorizontal va vertikal chiziq o\'tgan to\'rtburchak.','let a; / int a;'],['asg','Assign','Qiymatni hisoblab, o\'zgaruvchiga yozadi. Oddiy to\'rtburchak.','a = 5;'],['in','Input','Foydalanuvchidan qiymat oladi. Parallelogramm.','prompt() / input()'],['out','Output','Ekranga chiqaradi. Parallelogramm.','console.log() / print()'],['if','If','Shart: True yoki False yo\'li. Romb.','if (...) {} else {}'],['wh','While','Avval shartni tekshiradi, keyin takrorlaydi. Olti burchak.','while (...) {}'],['fo','For','Sanoqli takrorlash: i = 1 dan n gacha. Olti burchak.','for (...) {}'],['ed','Do','Avval bajaradi, keyin tekshiradi. Olti burchak pastda.','do {} while (...)']];
+    return `<table class="stack"><thead><tr><th>Shakl</th><th>Nomi</th><th>Vazifasi</th><th>Koddagi o'xshashi</th></tr></thead><tbody>${R.map(r=>`<tr><td><svg class="fcs" width="70" height="40" viewBox="0 0 70 40">${shape(r[0]==='st'?'term':r[0]==='wh'||r[0]==='fo'||r[0]==='ed'?'lp':r[0],35,20,r[0]==='if'?44:52,r[0]==='if'?30:24,'')}</svg></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="mono">${esc(r[3])}</td></tr>`).join('')}</tbody></table>`}};
+function doneL(){return store.get('done',[])}
+function renderSide(){const cur=location.hash.replace('#','');const d=doneL();
+  $('#side').innerHTML=`<a href="#boshi"${cur==='boshi'||!cur?' aria-current="page"':''}><span class="n">⌂</span><span>Kurs haqida va darslar</span></a>`+GROUPS.map(g=>`<div class="grp">${g[0]}</div>`+LESSONS.filter(l=>l.g===g[1]).map(l=>`<a href="#dars-${l.n}" class="${d.includes(l.n)?'done':''}"${cur==='dars-'+l.n?' aria-current="page"':''}><span class="n">${l.n}</span><span>${l.t}</span></a>`).join('')).join('')}
+const GROUPS=[['ASOSLAR','a'],['ALGORITM TURLARI','b'],['LOYIHALAR','c']];
+function home(){const d=doneL();const pct=Math.round(d.length/LESSONS.length*100);const dd=store.get('dnd',[]).length,dt=Object.values(PROG).filter(p=>p.dnd).length;
+  return `<div class="wrap"><section class="hero"><div><h1>Flowgorithm: noldan dasturlashgacha</h1><p class="lead">11 ta dars, oddiy tilda. Har bir g'oya avval hayotdan olingan misol bilan, keyin blok-sxema, pseudokod va haqiqiy kod bilan yonma-yon ko'rsatiladi. Kod tilini yuqorida tanlang: <b>JavaScript</b> (asosiy), Python yoki C#.</p></div>
+<div class="goal"><b>Sizning yo'lingiz:</b> ${d.length} / ${LESSONS.length} dars · ${dd} / ${dt} mashq<div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
+<div><h2>Qanday o'rganamiz: 5 qadam</h2><p>Har bir darsda bir xil, sinalgan tartib (PRIMM usuli). Miya tanish tartibni yaxshi ko'radi — u yangi narsaga kuch sarflaydi, tartibga emas.</p>
+<div class="primm"><div style="background:var(--dec)"><b>1. Bashorat qil</b>Dastur nima qilishini ishga tushirmasdan taxmin qiling.</div><div style="background:var(--in)"><b>2. Ishga tushir</b>“Keyingi qadam” bilan tekshiring: taxmin to'g'rimi?</div><div style="background:var(--out)"><b>3. Tekshir</b>Sxema, pseudokod va kodning qaysi qatori yonayotganini kuzating.</div><div style="background:var(--asg)"><b>4. O'zgartir</b>Kiritiladigan qiymatlarni almashtiring, natija qanday o'zgaradi?</div><div style="background:var(--lp)"><b>5. O'zing yarat</b>Bloklarni sudrab o'z algoritmingizni yig'ing, so'ng Flowgorithm'da quring.</div></div></div>
+${GROUPS.map(g=>`<div><h2>${g[0][0]+g[0].slice(1).toLowerCase()}</h2><div class="lgrid">${LESSONS.filter(l=>l.g===g[1]).map(l=>`<a class="lc ${d.includes(l.n)?'done':''}" href="#dars-${l.n}"><span class="num">${String(l.n).padStart(2,'0')}-DARS · ${l.time}</span><h3>${l.t}</h3><p>${l.sub}</p></a>`).join('')}</div></div>`).join('')}
+<div class="tip teach"><b>O'qituvchi uchun:</b> har bir darsning oxirida “O'qituvchi uchun metodlar” bo'limi bor: dars boshida nima qilish, juftlikda ishlash, kompyutersiz (unplugged) o'yinlar va baholash. Darsni proyektorda ko'rsatib, “Keyingi qadam” tugmasini o'quvchilar bilan birga bosing — avval sinfdan bashorat so'rang.</div></section></div>`}
+function lesson(n){const L=LESSONS.find(l=>l.n===n);if(!L)return home();UID=0;CMPS.length=0;const d=doneL();const prev=LESSONS.find(l=>l.n===n-1),next=LESSONS.find(l=>l.n===n+1);
+  const secs=L.secs.map((s,j)=>({...s,id:`s${n}-${j}`}));
+  return `<div class="wrap"><div class="lhead"><div class="crumb">${n}-dars / ${LESSONS.length} · ${GROUPS.find(g=>g[1]===L.g)[0].toLowerCase()}</div><h1>${L.t}</h1><div class="meta"><span class="pill">${L.time}</span><span class="pill">Kod tili: ${LNAME[LANG]}</span></div>
+<div class="goal"><b>Dars oxirida siz:</b><ul>${L.goals.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+<nav class="toc" aria-label="Dars bo'limlari">${secs.filter(s=>s.h).map(s=>`<a href="#${s.id}" data-sec="${s.id}">${s.h}</a>`).join('')}</nav>
+${secs.map(s=>`<section class="sec" id="${s.id}">${s.h?`<h2>${s.h}</h2>`:''}${s.blocks.map(b=>BLK[b.k](b)).join('')}</section>`).join('')}
+<div class="donebox"><button class="btn" id="mark">${d.includes(n)?'Tugallangan ✓ (bekor qilish)':'Darsni tugatdim'}</button><span style="color:var(--mut);font-size:15px">Belgilasangiz, bosh sahifadagi yo'lingizda ko'rinadi.</span></div>
+<div class="navl">${prev?`<a href="#dars-${prev.n}"><small>← Oldingi dars</small>${prev.t}</a>`:''}${next?`<a href="#dars-${next.n}" style="text-align:right"><small>Keyingi dars →</small>${next.t}</a>`:`<a href="#boshi" style="text-align:right"><small>Kurs tugadi</small>Bosh sahifaga</a>`}</div></div>`}
+function route(){let h=location.hash.replace('#','');const m=h.match(/^dars-(\d+)$/);const sm=h.match(/^s(\d+)-\d+$/);
+  if(sm&&$('#'+h))return;
+  DND.root=null;DND.cur=null;
+  $('#main').innerHTML=m?lesson(+m[1]):home();
+  document.querySelectorAll('.cmp').forEach(fillCode);document.querySelectorAll('.cmp').forEach(centerStart);
+  const dw=$('#main .dndw');if(dw){const sec=LESSONS.find(l=>l.n===+m[1]).secs.flatMap(s=>s.blocks).find(b=>b.k==='dnd');mountDnd(dw,sec.ids)}
+  truthPaint();renderSide();closeMenu();if(!sm)scrollTo(0,0);
+  const mk=$('#mark');if(mk)mk.addEventListener('click',()=>{const n=+m[1];let d=doneL();d=d.includes(n)?d.filter(x=>x!==n):[...d,n];store.set('done',d);mk.textContent=d.includes(n)?'Tugallangan ✓ (bekor qilish)':'Darsni tugatdim';renderSide()});
+  document.title=m?LESSONS.find(l=>l.n===+m[1]).t+' — Flowgorithm kursi':'Flowgorithm: noldan dasturlashgacha'}
+document.addEventListener('click',e=>{const a=e.target.closest('.toc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sec);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+function closeMenu(){$('#side').classList.remove('open');$('#scrim').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+$('#menu').addEventListener('click',()=>{const o=!$('#side').classList.contains('open');$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)});
+$('#scrim').addEventListener('click',closeMenu);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('hashchange',route);
+setLang(LANG);route();
+window.__fg={PROG,gen,codeText,run,LESSONS};
+}
+</script></body></html>
