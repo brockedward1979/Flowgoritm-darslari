@@ -133,6 +133,9 @@ main{padding:0 0 60px}
 .ghost{position:fixed;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);margin:0;opacity:.95}
 .fb{min-height:26px;margin:10px 0;font-weight:600}.fb.good{color:var(--ok)}.fb.badm{color:var(--bad)}
 .win{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.ok{background:#2f9e44;color:#fff}#toast.bad{background:#c92a2a;color:#fff}#toast.win{background:#2f9e44;color:#fff;font-size:17px}
+.autol{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:15px;cursor:pointer}.autol input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
 /* test */
 .q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}.q p.qt{font-weight:600;margin:0 0 8px}
 .opts{display:grid;gap:6px}.opts button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
@@ -1310,14 +1313,14 @@ function indent(){const R=DND.root;let d=0;R.querySelectorAll('.pool .blk').forE
   R.querySelectorAll('.prog .blk').forEach(b=>{const t=ty(b.dataset.k);let r=d;if(t==='T'||t==='F')r=Math.max(d-1,0);else if(['ei','ew','ef','ed'].includes(t)){d=Math.max(d-1,0);r=d}b.style.marginLeft=Math.min(r*18,72)+'px';if(['if','wh','fo','do'].includes(t))d++})}
 function dndHTML(ids){return `<div class="dndw"><div class="nums"></div><div class="task"><h4 class="dt"></h4><p class="dm" style="color:var(--mut);font-size:14px"></p><p class="dh"></p></div>
 <div class="dnd"><div class="dcol"><h5>Bloklar</h5><div class="dlist pool" data-empty="Barcha bloklar ishlatildi"></div></div><div class="dcol"><h5>Sizning algoritmingiz</h5><div class="dlist prog" data-empty="Bloklarni shu yerga sudrang yoki bosing"></div></div></div>
-<p class="fb" aria-live="polite"></p><div class="btns"><button class="btn" data-d="chk">Tekshirish</button><button class="btn alt" data-d="hint">Maslahat</button><button class="btn alt" data-d="sol">Yechim</button><button class="btn alt" data-d="rst">Qaytadan</button><button class="btn alt" data-d="nxt">Keyingi →</button></div>
+<label class="autol"><input type="checkbox" class="autochk"> Avtomatik tekshirish — har bir blok qo'yilganda to'g'ri yoki xato ekanini aytib turadi</label><p class="fb" aria-live="polite"></p><div class="btns"><button class="btn" data-d="chk">Tekshirish</button><button class="btn alt" data-d="hint">Maslahat</button><button class="btn alt" data-d="sol">Yechim</button><button class="btn alt" data-d="rst">Qaytadan</button><button class="btn alt" data-d="nxt">Keyingi →</button></div>
 <div class="win" hidden><b>Flowgorithm'dagi ko'rinishi va kodi</b><div class="fcbox wfc" style="margin:8px 0"></div><pre class="wcode" style="background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;margin:0"></pre></div></div>`}
-function mountDnd(root,ids){DND.root=root;DND.ids=ids;dndLoad(ids[0])}
+function mountDnd(root,ids){DND.root=root;DND.ids=ids;const c=root.querySelector('.autochk');c.checked=AUTO;c.addEventListener('change',()=>{AUTO=c.checked;store.set('auto',AUTO);clearMarks();if(AUTO){liveCheck(null);toast('Avtomatik tekshirish yoqildi','')}else toast('Avtomatik tekshirish o\'chirildi — “Tekshirish” tugmasidan foydalaning','')});dndLoad(ids[0])}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function dndNums(){const done=store.get('dnd',[]);DND.root.querySelector('.nums').innerHTML=DND.ids.map((id,j)=>`<button data-n="${id}" class="${done.includes(id)?'done':''} ${id===DND.cur?'cur':''}" aria-label="${j+1}-mashq">${j+1}</button>`).join('')}
 function dndLoad(id){DND.cur=id;const p=PROG[id],R=DND.root;R.querySelector('.dt').textContent=p.t;R.querySelector('.dm').textContent=`${p.s.length} ta blok`+(p.d&&p.d.length?' · diqqat: 1 ta ortiqcha (xato) blok bor':'');R.querySelector('.dh').innerHTML=p.h?'<b>Hayotda:</b> '+p.h:'';
   const all=p.s.concat(p.d||[]);let sh;do{sh=shuffle(all)}while(sh.length>2&&sh.join()===all.join());
-  const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');pool.innerHTML='';prog.innerHTML='';sh.forEach(k=>pool.appendChild(mkBlk(k)));indent();clearMarks();R.querySelector('.win').hidden=true;dndNums()}
+  const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');pool.innerHTML='';prog.innerHTML='';sh.forEach(k=>pool.appendChild(mkBlk(k)));indent();clearMarks();R.querySelector('.win').hidden=true;dndNums();liveCheck(null)}
 function clearMarks(){const R=DND.root;R.querySelectorAll('.blk').forEach(b=>b.classList.remove('ok','bad'));const f=R.querySelector('.fb');f.textContent='';f.className='fb'}
 const lhs=k=>tx(k).split('=')[0].trim(),rhs=k=>tx(k).slice(tx(k).indexOf('=')+1);
 const has=(s,v)=>new RegExp('(^|[^\\w])'+v.replace(/[^\w]/g,'')+'($|[^\\w])').test(s);
@@ -1326,10 +1329,25 @@ function canon(arr){arr=arr.slice();let ch=true;while(ch){ch=false;for(let i=0;i
 function evaluate(){const R=DND.root,st=canon([...R.querySelectorAll('.prog .blk')].map(b=>({k:b.dataset.k,b}))),so=canon(PROG[DND.cur].s.map(k=>({k})));let first=-1;
   st.forEach((o,i)=>{const ok=so[i]&&so[i].k===o.k;o.b.classList.toggle('ok',ok);o.b.classList.toggle('bad',!ok);if(!ok&&first<0)first=i});if(first<0&&st.length<so.length)first=st.length;return{st,so,first}}
 function dndCode(){const R=DND.root;if(!R||R.querySelector('.win').hidden)return;const p=PROG[DND.cur];R.querySelector('.wcode').textContent=p.s.some(k=>ty(k)==='step')?'Bu kundalik hayot algoritmi — u kodga emas, odam bajaradigan qadamlarga mo\'ljallangan.':`// ${LNAME[LANG]}\n`+codeText(p.s,LANG)}
+let AUTO=store.get('auto',true);
+const toastEl=document.createElement('div');toastEl.id='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');document.body.appendChild(toastEl);let toastT=null;
+function toast(msg,kind){toastEl.className=kind||'';toastEl.innerHTML=msg;void toastEl.offsetWidth;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),kind==='win'?4200:2600)}
+function success(){const R=DND.root,f=R.querySelector('.fb');R.querySelectorAll('.prog .blk').forEach(b=>{b.classList.add('ok');b.classList.remove('bad')});f.className='fb good';f.textContent='Barakalla! To\'g\'ri. Pastda uning Flowgorithm sxemasi va kodi — solishtiring.';const d=store.get('dnd',[]);if(!d.includes(DND.cur)){d.push(DND.cur);store.set('dnd',d)}dndNums();showWin();renderSide()}
+function liveCheck(b){if(!AUTO||!DND.root)return;const R=DND.root,p=PROG[DND.cur],f=R.querySelector('.fb');R.querySelectorAll('.pool .blk').forEach(x=>x.classList.remove('ok','bad'));
+  const{st,so,first}=evaluate();const okN=st.filter(o=>o.b.classList.contains('ok')).length;
+  if(first<0&&st.length===so.length){success();toast('Barakalla! Algoritm to\'liq va to\'g\'ri yig\'ildi.','win');return}
+  f.className='fb';f.textContent=`To'g'ri joyda: ${okN} / ${so.length} blok`+(st.length>okN?` · qizil: ${st.length-okN}`:'');
+  if(!b)return;
+  if(b.parentNode===R.querySelector('.pool')){toast('Blok chapga qaytarildi.','');return}
+  const j=st.findIndex(o=>o.b===b);if(j<0)return;const k=b.dataset.k,n=j+1;
+  if((p.d||[]).includes(k)&&!p.s.includes(k)){toast(`✗ “${esc(tx(k))}” — ortiqcha (xato) blok. Uni chapga qaytaring va nega xato ekanini o'ylang.`,'bad');return}
+  if(b.classList.contains('ok')){toast(`✓ To'g'ri! ${n}-qadam: ${NAME[ty(k)]}${st.length<so.length?` · yana ${so.length-st.length} ta blok qoldi`:''}`,'ok');return}
+  const exp=so[j];if(j>first&&first>=0){toast(`✗ ${n}-qadam hozircha xato, chunki ${first+1}-qadam noto'g'ri. Algoritmni yuqoridan, Main'dan boshlab tuzing.`,'bad');return}
+  toast(exp?`✗ ${n}-qadamda bu blok to'g'ri kelmaydi. Bu yerda “${NAME[ty(exp.k)]}” turidagi blok kutilmoqda.`:`✗ Bu blok ortiqcha — algoritmda ${so.length} ta qadam bor.`,'bad')}
 function showWin(){const R=DND.root,p=PROG[DND.cur],c=chart(p.s),w=R.querySelector('.wfc');w.innerHTML=c.svg;R.querySelector('.win').hidden=false;dndCode();w.scrollLeft=0;centerFc(w,document.getElementById(c.u+'-0'))}
 document.addEventListener('click',e=>{const R=e.target.closest('.dndw');if(!R)return;const b=e.target.closest('button');if(!b)return;const f=R.querySelector('.fb');
   if(b.dataset.n){dndLoad(b.dataset.n);return}const a=b.dataset.d;if(!a)return;const p=PROG[DND.cur];
-  if(a==='chk'){const{st,so,first}=evaluate();if(first<0){f.className='fb good';f.textContent='Barakalla! To\'g\'ri. Pastda uning Flowgorithm sxemasi va kodi — solishtiring.';const d=store.get('dnd',[]);if(!d.includes(DND.cur)){d.push(DND.cur);store.set('dnd',d)}dndNums();showWin();renderSide()}
+  if(a==='chk'){const{st,so,first}=evaluate();if(first<0){success()}
     else{f.className='fb badm';const extra=st.some(o=>(p.d||[]).includes(o.k))?' Algoritmda ortiqcha (xato) blok bor.':'';f.textContent=(st.length<so.length?`Yana ${so.length-st.length} ta blok kerak. `:'')+(st.length>so.length?`${st.length-so.length} ta blok ortiqcha. `:'')+'Qizil bloklarni qayta ko\'rib chiqing — xato qilish ham o\'rganishning bir qismi.'+extra}}
   else if(a==='hint'){const{so,first}=evaluate();clearMarks();if(first<0||!so[first]){f.className='fb good';f.textContent='Hammasi joyida — “Tekshirish”ni bosing.';return}f.className='fb badm';f.textContent=`${first+1}-qatorda “${NAME[ty(so[first].k)]}” bloki turishi kerak.`}
   else if(a==='sol'){const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');pool.innerHTML='';prog.innerHTML='';p.s.forEach(k=>prog.appendChild(mkBlk(k)));(p.d||[]).forEach(k=>pool.appendChild(mkBlk(k)));indent();clearMarks();f.className='fb';f.textContent=p.d&&p.d.length?`Ortiqcha blok “${tx(p.d[0])}” chapda qoldi — nega u xato? Muhokama qiling.`:'Yechim ko\'rsatildi. Endi “Qaytadan”ni bosib, o\'zingiz tering.';showWin()}
@@ -1343,10 +1361,10 @@ document.addEventListener('pointermove',e=>{if(!dr)return;
   if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-60)scrollBy(0,12);
   const el=document.elementFromPoint(e.clientX,e.clientY),L=el&&el.closest('.dndw .dlist');if(!L)return;
   const bef=[...L.children].find(c=>c!==dr.b&&c.getBoundingClientRect().top+c.offsetHeight/2>e.clientY);if(bef)L.insertBefore(dr.b,bef);else L.appendChild(dr.b);indent()},{passive:false});
-document.addEventListener('pointerup',()=>{if(!dr)return;const R=DND.root;if(dr.moved){dr.g.remove();dr.b.classList.remove('lift')}else{const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');(dr.b.parentNode===pool?prog:pool).appendChild(dr.b);clearMarks()}indent();dr=null});
+document.addEventListener('pointerup',()=>{if(!dr)return;const R=DND.root,b=dr.b;if(dr.moved){dr.g.remove();b.classList.remove('lift')}else{const pool=R.querySelector('.pool'),prog=R.querySelector('.prog');(b.parentNode===pool?prog:pool).appendChild(b);clearMarks()}indent();dr=null;liveCheck(b)});
 document.addEventListener('pointercancel',()=>{if(dr&&dr.g){dr.g.remove();dr.b.classList.remove('lift')}dr=null;if(DND.root)indent()});
 document.addEventListener('keydown',e=>{const b=e.target.closest('.dndw .blk');if(!b)return;const R=DND.root,pool=R.querySelector('.pool'),prog=R.querySelector('.prog');
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();(b.parentNode===pool?prog:pool).appendChild(b)}else if(e.key==='ArrowUp'&&b.previousElementSibling){e.preventDefault();b.parentNode.insertBefore(b,b.previousElementSibling)}else if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.parentNode.insertBefore(b.nextElementSibling,b)}else return;clearMarks();indent();b.focus()});
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();(b.parentNode===pool?prog:pool).appendChild(b)}else if(e.key==='ArrowUp'&&b.previousElementSibling){e.preventDefault();b.parentNode.insertBefore(b,b.previousElementSibling)}else if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.parentNode.insertBefore(b.nextElementSibling,b)}else return;clearMarks();indent();b.focus();liveCheck(b)});
 
 /* ================= Test ================= */
 function quizHTML(items){return `<div class="quiz">${items.map((q,i)=>`<div class="q" data-r="${q[2]}"><p class="qt">${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-o="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${q[3]}</p></div>`).join('')}<p class="score" style="font-weight:600"></p></div>`}
